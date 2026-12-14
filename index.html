@@ -198,14 +198,27 @@ h3 { font-size: 21px; line-height: 1.45; font-weight: 700; letter-spacing: -.03e
 .story-grid dd strong { color: var(--ink); }
 .story-caution { padding: 14px; border-left: 3px solid var(--ink); border-radius: 0 8px 8px 0; background: var(--soft); }
 .story-grid a { font-size: 14px; font-weight: 650; }
-#map-shell, #explore, #checklist, #reader, .days { scroll-margin-top: 94px; }
+#map-shell, #explore, #reader, .days { scroll-margin-top: 94px; }
 .arrival-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin-bottom: 24px; }
 .arrival-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
 .arrival-heading .eyebrow { margin-bottom: 8px; }
 .arrival-heading h3 { font-size: 25px; margin: 0 0 12px; }
 .arrival-heading p { font-size: 16px; margin: 0; }
 .arrival-heading p span { font-size: 14px; color: var(--muted); }
-.arrival-heading .quiet { white-space: nowrap; }
+.arrival-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.arrival-actions .quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; white-space: nowrap; }
+.arrival-actions .vjw-link { gap: 6px; font-weight: 700; color: var(--ink); text-decoration: none; background: var(--accent); border-color: var(--accent); }
+.arrival-actions .vjw-link:hover { border-color: var(--ink); }
+@media (max-width: 850px) {
+  .arrival-heading { display: block; }
+  .arrival-actions { margin-top: 16px; }
+}
+@media (max-width: 650px) {
+  .arrival-actions .quiet { flex: 1 0 auto; padding-inline: 10px; }
+}
+@media (max-width: 374px) {
+  .vjw-action { display: none; }
+}
 .copy-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 24px; }
 .copy-field.wide { grid-column: 1 / -1; }
 .copy-field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; color: #555550; }
@@ -309,9 +322,7 @@ footer span { color: var(--muted); font-weight: 400; letter-spacing: 0; font-siz
   .story-grid, .booking-grid { grid-template-columns: minmax(0, 1fr); }
   .story-grid h3 { font-size: 25px; }
   .arrival-card { padding: 21px 17px; }
-  .arrival-heading { display: block; }
   .arrival-heading h3 { font-size: 23px; }
-  .arrival-heading .quiet { margin-top: 16px; }
   .copy-grid { grid-template-columns: minmax(0, 1fr); gap: 17px; }
   .copy-field.wide { grid-column: auto; }
   .copy-field input { padding: 11px 10px; }
@@ -334,7 +345,7 @@ footer span { color: var(--muted); font-weight: 400; letter-spacing: 0; font-siz
   .distance-row, .distance-row strong, .travel-distance small { font-size: 10px; }
   @page { margin: 15mm; }
   body { background: white; font-size: 11pt; }
-  .topbar, .route-select, .days, .map-column, .extra, .practical, .sources, footer, .inline-map, .copy-field button, .copy-all, #copy-status, .arrival-heading button { display: none !important; }
+  .topbar, .route-select, .days, .map-column, .extra, .practical, .sources, footer, .inline-map, .copy-field button, .copy-all, #copy-status, .arrival-actions { display: none !important; }
   main { max-width: none; padding: 0; }
   .hero { padding: 0 0 18px; gap: 20px; }
   h1 { font-size: 28px; }
@@ -380,7 +391,6 @@ body {word-break:keep-all;overflow-wrap:anywhere}
 .primary a,.booking-filter button{border:0;background:transparent;border-radius:100px;padding:10px 22px;font-size:16px;font-weight:650;line-height:1.5;text-decoration:none;white-space:nowrap;color:var(--muted)}
 .primary a:hover,.booking-filter button:hover{background:var(--soft);color:var(--ink)}
 .primary a[aria-current],.booking-filter [aria-pressed=true]{color:var(--ink);background:var(--accent)}
-.check-link{font-size:15px;font-weight:650;text-decoration:none;border-bottom:1px solid currentColor}
 .year{font-weight:550;letter-spacing:.04em}
 .page-top{padding-top:40px;min-height:68vh}
 .screen-title{margin-bottom:28px}
@@ -461,7 +471,6 @@ body {word-break:keep-all;overflow-wrap:anywhere}
  .primary a{padding:10px 18px}
  .day-controls .days button{font-size:20px}
  .route-select .section-heading{flex-direction:row;align-items:end;flex-wrap:wrap}
- .section-heading .check-link{font-size:14px}
  .route-summary button{min-height:112px}
  .day-tools #condense{font-size:14px}
  .booking-filter{width:100%;gap:0}
@@ -480,8 +489,6 @@ body {word-break:keep-all;overflow-wrap:anywhere}
  .screen-title h2{font-size:28px}
  .hero{padding:26px 0 8px}
  .hero h1{font-size:33px;line-height:1.2}
- .hero h1 br{display:none}
- .hero h1 em::before{content:' '}
  .hero .intro{display:none}
  .hero .eyebrow{font-size:10px;letter-spacing:.12em}
  .tripcard{margin:17px 0 0;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;column-gap:12px}
@@ -502,7 +509,6 @@ body {word-break:keep-all;overflow-wrap:anywhere}
  .day-controls .days span{margin-left:3px;font-size:13px}
  .day-controls .days{gap:5px}
  .day-controls .days button{padding:4px 2px}
- .schedule-heading .quiet{padding:8px 12px;font-size:13px}
  #reader{padding:20px 17px}
  #reader .history-content p{font-size:16px;line-height:1.8}
  #reader .guide-say{padding:14px}
@@ -527,19 +533,17 @@ body {word-break:keep-all;overflow-wrap:anywhere}
  .tripcard{padding:14px}
 }
 @media print{
- .site-header,[data-screen="stories"],.day-controls,.booking-filter,.check-link,#condense,.reader-pager,.park-choice,#return-event,#print{display:none!important}
+ .site-header,[data-screen="stories"],.day-controls,.booking-filter,#condense,.reader-pager,.park-choice,#return-event{display:none!important}
  [data-screen="home"],[data-screen="bookings"],[data-booking][hidden],.show-map #schedule,.brief .event p,.brief .day-foot,.brief .event .travel-distance{display:block!important}
  .booking-grid[data-booking]{display:grid!important}
  .brief .event .event-content{display:block}
  .page-top{min-height:0}
 }
 
-.route-summary small .split{font-size:inherit;font-weight:inherit}
-.route-summary .split+wbr{display:inline}
+.route-summary b,.route-summary small{word-break:keep-all;overflow-wrap:anywhere;text-wrap:balance}
 .booking-filter{position:sticky;top:calc(var(--bar) + 6px);z-index:3;box-shadow:0 0 0 6px var(--paper)}
-#reader h3,.day-heading p,.route-summary b{ text-wrap:balance }
+#reader h3,.day-heading p{ text-wrap:balance }
 @media(max-width:650px){
- .route-summary small .split{display:block;height:0;overflow:hidden}
  .route-summary small{line-height:1.6}
  .route-summary button{display:flex;flex-direction:column;align-items:flex-start}
  .route-summary b{flex:1}
@@ -556,6 +560,12 @@ body {word-break:keep-all;overflow-wrap:anywhere}
  .distance-row+.distance-row{padding-top:7px;border-top:1px solid var(--line)}
  .day-heading p{font-size:14px}
 }
+@media(max-width:359px){
+ .route-summary{gap:8px}
+ .route-summary button{padding-inline:8px}
+ .route-summary b{font-size:14px}
+ .route-summary small{letter-spacing:-.035em}
+}
 @media print{.booking-filter{display:none!important}.route-summary{display:none}}
 
 
@@ -571,7 +581,7 @@ body {word-break:keep-all;overflow-wrap:anywhere}
 <main>
 <div data-screen="home"><section class="hero"><div><p class="eyebrow">FUKUOKA · NAGASAKI · UNZEN · ARITA</p><h1>우리가족의<br><em>겨울 큐슈 여행</em></h1><p class="intro">오래된 도시의 이야기를 듣고, 온천에서 쉬고,<br>마음에 드는 그릇 하나를 만나는 가족 여행.</p></div><div class="tripcard"><span class="smallcap">DECEMBER <span class="year">2026</span></span><div class="tripdates">17<span>목</span><i>—</i>20<span>일</span></div><div class="tripstats"><span>3박 4일</span><span>한국·일본 시차 없음</span></div><div class="flight"><span>가는 날 항공편 <b>10:10 ICN · 11:35 FUK</b></span><span>오는 날 항공편 <b>17:20 FUK · 18:50 ICN</b></span></div></div></section>
  
- <section class="route-select" aria-labelledby="choose-title"><div class="section-heading"><div><p class="eyebrow">OUR FOUR DAYS</p><h2 id="choose-title">이번 여행의 주요 일정이에요</h2></div><a href="#checklist" class="check-link">출발 전 체크리스트 ↓</a></div><div class="route-summary"><button data-jump-day="17"><span>12.17 목</span><b>후쿠오카 성터 · 오호리</b><small>14:00 미즈타키<span class="split"> · </span><wbr>19:00&nbsp;야키니쿠</small></button><button data-jump-day="18"><span>12.18 금</span><b>나가사키 · 운젠</b><small>짬뽕 · 글로버 가든<span class="split"> · </span><wbr>원폭 자료관</small></button><button data-jump-day="19"><span>12.19 토</span><b>아리타 · 후쿠오카</b><small>도자기 쇼핑<span class="split"> · </span><wbr>20:00&nbsp;이노야</small></button><button data-jump-day="20"><span>12.20 일</span><b>하카타 역사 · 시내 쇼핑</b><small>도초지 · 구시다 신사<span class="split"> · </span><wbr>귀국</small></button></div></section><section id="explore" class="explore"><div class="schedule-column"><div class="schedule-heading"><div><p class="eyebrow">DAY BY DAY</p><h2>오늘은 어디에 갈까요?</h2></div><button id="print" class="quiet" title="선택한 날짜와 예약 정보 인쇄">인쇄 / PDF</button></div><div class="day-controls"><nav class="days" role="tablist" aria-label="날짜별 여행 일정"><button type="button" id="day-tab-17" role="tab" aria-controls="schedule" data-day="17">17<span>목</span></button><button type="button" id="day-tab-18" role="tab" aria-controls="schedule" data-day="18">18<span>금</span></button><button type="button" id="day-tab-19" role="tab" aria-controls="schedule" data-day="19">19<span>토</span></button><button type="button" id="day-tab-20" role="tab" aria-controls="schedule" data-day="20">20<span>일</span></button></nav><button type="button" class="mobile-map" id="mobile-map" aria-controls="map-shell" aria-pressed="false">지도</button></div><details class="distance-help"><summary>이동거리 표시 기준</summary><p>시내 구간은 Google 지도의 보행 경로, 공항 도착일·도시 간 구간은 도로 경로를 기준으로 표시했어요. 실제 이동 수단을 지정하는 뜻은 아니며 선택한 길·출입구에 따라 달라집니다. 텐진–공항은 철도 영업거리입니다.</p><p>거리에는 관광지 안의 산책, 매장 구경, 주유소 경유는 포함하지 않았어요. 18일은 신치와 글로버 가든 부근의 주차장을 각각 기준으로 삼았어요. 주차장 사이는 도로 거리, 주차장에서 식당과 정원까지는 보행 거리예요. 무료 공항 셔틀은 확인한 공식 안내에 거리가 없어 약 10분으로 표시했어요. 기본 경로는 2026.12.04, 다이다이 경유 구간은 12.07, 두 저녁 식당과 렌터카 반납점의 왕복 구간은 12.14에 확인했어요. 나가사키는 12.18 금요일 시간대의 Google 지도 예상 경로예요.</p></details><div id="schedule" role="tabpanel" aria-labelledby="day-tab-17" tabindex="0" aria-live="polite"></div></div><div class="map-column"><div class="map-shell" id="map-shell"><button id="return-event" type="button">← 일정으로 돌아가기</button><div class="map-header"><div><p class="eyebrow" id="map-day-label">12월 17일 방문 장소</p><h2 id="map-title" tabindex="-1">후쿠오카 성터</h2></div><span class="live-label">Google 지도</span></div><p class="map-help">장소를 선택하면 실제 지도가 표시됩니다. 일정의 장소 이름을 누르면 Google 상세 페이지가 열려요.</p><div id="place-picker" role="group" aria-label="지도에서 볼 장소 선택"></div><iframe id="google-map" class="google-map-frame" title="후쿠오카 성터 Google 지도" src="about:blank" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="google-map-note">확대·축소하며 주변을 확인하세요. <a id="map-open" target="_blank" rel="noopener">Google 지도 크게 열기</a></div><div id="place-detail" aria-live="polite"></div><noscript><p class="map-help">장소 선택 기능에는 JavaScript가 필요합니다. <a href="https://www.google.com/maps?cid=15937891717272647870" target="_blank" rel="noopener">첫날 숙소의 Google 지도 열기</a></p></noscript></div></div></section><section class="practical" id="checklist" tabindex="-1"><h2>출발 전, 이것만 확인해요</h2><p><b>카이 운젠 식사</b> 석식·다음 날 조식 포함. 18일 석식은 17:30, 19일 조식은 08:00로 계획했어요. 석식은 17:30과 19:30 중 배정 시간을 확인해요.</p><p><b>렌터카 인수</b> 18일 08:30 출발을 위해 예약서의 10:00 인수를 08:15로 옮겨야 해요. 예약 변경 전 <a href="tel:+81924118694">하카타점</a>에 수속 소요 시간도 확인해요.</p><p><b>겨울 운전</b> 운젠은 산간 지역입니다. 숙소가 안내하는 겨울용 타이어 또는 체인 준비와 당일 도로 상황을 확인하세요.</p><p><b>20일 공항 이동</b> 텐진역에서 지하철 공항선 → 후쿠오카공항역(국내선) → 무료 셔틀 → 국제선. 호텔에서 짐을 찾은 뒤 14:50 전후 출발 계획입니다.</p><p><b>시간 기준</b> 예약된 시각 외 관광·운전 시간은 계획값입니다. 실시간 교통 정보가 아니며 날씨·정체에 따라 달라집니다.</p></section></div>
+ <section class="route-select" aria-labelledby="choose-title"><div class="section-heading"><div><p class="eyebrow">OUR FOUR DAYS</p><h2 id="choose-title">이번 여행의 주요 일정이에요</h2></div></div><div class="route-summary"><button data-jump-day="17"><span>12.17 목</span><b>큐슈의 관문, 후쿠오카</b><small>하카타의 별미 맛보기</small></button><button data-jump-day="18"><span>12.18 금</span><b>나가사키 역사 산책</b><small>운젠 온천에서 쉬어 가기</small></button><button data-jump-day="19"><span>12.19 토</span><b>도자기 마을 아리타</b><small>마음에 드는 그릇 찾기</small></button><button data-jump-day="20"><span>12.20 일</span><b>하카타의 절과 신사</b><small>텐진에서 마지막 쇼핑</small></button></div></section><section id="explore" class="explore"><div class="schedule-column"><div class="schedule-heading"><div><p class="eyebrow">DAY BY DAY</p><h2>오늘은 어디에 갈까요?</h2></div></div><div class="day-controls"><nav class="days" role="tablist" aria-label="날짜별 여행 일정"><button type="button" id="day-tab-17" role="tab" aria-controls="schedule" data-day="17">17<span>목</span></button><button type="button" id="day-tab-18" role="tab" aria-controls="schedule" data-day="18">18<span>금</span></button><button type="button" id="day-tab-19" role="tab" aria-controls="schedule" data-day="19">19<span>토</span></button><button type="button" id="day-tab-20" role="tab" aria-controls="schedule" data-day="20">20<span>일</span></button></nav><button type="button" class="mobile-map" id="mobile-map" aria-controls="map-shell" aria-pressed="false">지도</button></div><details class="distance-help"><summary>이동거리 표시 기준</summary><p>시내 구간은 Google 지도의 보행 경로, 공항 도착일·도시 간 구간은 도로 경로를 기준으로 표시했어요. 실제 이동 수단을 지정하는 뜻은 아니며 선택한 길·출입구에 따라 달라집니다. 텐진–공항은 철도 영업거리입니다.</p><p>거리에는 관광지 안의 산책, 매장 구경, 주유소 경유는 포함하지 않았어요. 18일은 신치와 글로버 가든 부근의 주차장을 각각 기준으로 삼았어요. 주차장 사이는 도로 거리, 주차장에서 식당과 정원까지는 보행 거리예요. 무료 공항 셔틀은 확인한 공식 안내에 거리가 없어 약 10분으로 표시했어요. 기본 경로는 2026.12.04, 다이다이 경유 구간은 12.07, 두 저녁 식당과 렌터카 반납점의 왕복 구간은 12.14에 확인했어요. 나가사키는 12.18 금요일 시간대의 Google 지도 예상 경로예요.</p></details><div id="schedule" role="tabpanel" aria-labelledby="day-tab-17" tabindex="0" aria-live="polite"></div></div><div class="map-column"><div class="map-shell" id="map-shell"><button id="return-event" type="button">← 일정으로 돌아가기</button><div class="map-header"><div><p class="eyebrow" id="map-day-label">12월 17일 방문 장소</p><h2 id="map-title" tabindex="-1">후쿠오카 성터</h2></div><span class="live-label">Google 지도</span></div><p class="map-help">장소를 선택하면 실제 지도가 표시됩니다. 일정의 장소 이름을 누르면 Google 상세 페이지가 열려요.</p><div id="place-picker" role="group" aria-label="지도에서 볼 장소 선택"></div><iframe id="google-map" class="google-map-frame" title="후쿠오카 성터 Google 지도" src="about:blank" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="google-map-note">확대·축소하며 주변을 확인하세요. <a id="map-open" target="_blank" rel="noopener">Google 지도 크게 열기</a></div><div id="place-detail" aria-live="polite"></div><noscript><p class="map-help">장소 선택 기능에는 JavaScript가 필요합니다. <a href="https://www.google.com/maps?cid=15937891717272647870" target="_blank" rel="noopener">첫날 숙소의 Google 지도 열기</a></p></noscript></div></div></section><section class="practical"><h2>출발 전, 이것만 확인해요</h2><p><b>카이 운젠 식사</b> 석식·다음 날 조식 포함. 18일 석식은 17:30, 19일 조식은 08:00로 계획했어요. 석식은 17:30과 19:30 중 배정 시간을 확인해요.</p><p><b>렌터카 인수</b> 18일 08:30 출발을 위해 예약서의 10:00 인수를 08:15로 옮겨야 해요. 예약 변경 전 <a href="tel:+81924118694">하카타점</a>에 수속 소요 시간도 확인해요.</p><p><b>겨울 운전</b> 운젠은 산간 지역입니다. 숙소가 안내하는 겨울용 타이어 또는 체인 준비와 당일 도로 상황을 확인하세요.</p><p><b>20일 공항 이동</b> 텐진역에서 지하철 공항선 → 후쿠오카공항역(국내선) → 무료 셔틀 → 국제선. 호텔에서 짐을 찾은 뒤 14:50 전후 출발 계획입니다.</p><p><b>시간 기준</b> 예약된 시각 외 관광·운전 시간은 계획값입니다. 실시간 교통 정보가 아니며 날씨·정체에 따라 달라집니다.</p></section></div>
 <div data-screen="stories" class="page-top" hidden>
 <div class="screen-title"><p class="eyebrow">TRAVEL STORIES</p><h2>알고 가면 더 재미있는 이야기</h2></div>
 <div class="reading-layout">
@@ -583,7 +593,7 @@ body {word-break:keep-all;overflow-wrap:anywhere}
 <div data-screen="bookings" class="bookings page-top" hidden>
 <div class="screen-title"><p class="eyebrow">RESERVATION NOTES</p><h2>예약 정보 모아보기</h2></div>
 <nav class="booking-filter" aria-label="예약 종류"><button data-cat="entry">입국 신고</button><button data-cat="travel">항공·렌터카</button><button data-cat="hotels">숙소</button><button data-cat="food">식당</button></nav>
-<div data-booking="entry"><article class="arrival-card"><div class="arrival-heading"><div><p class="eyebrow">FIRST NIGHT · 12.17–18</p><h3>입국 정보 입력용 · 첫날 숙소</h3><p>바운시 바이 리가 후쿠오카 하카타<br><span>우편번호 812-0038 · 전화 092-292-1411</span></p></div><button type="button" class="quiet" data-stay-map="bouncee">숙소 지도 보기</button></div><div class="copy-grid"><div class="copy-field wide"><label for="arrival-hotel">호텔명 · Hotel name</label><div><input id="arrival-hotel" readonly value="BOUNCEE by RIHGA Fukuoka Hakata"><button type="button" data-copy-target="arrival-hotel" aria-label="호텔명 · Hotel name 복사">복사</button></div></div><div class="copy-field "><label for="arrival-postcode">우편번호 · 숫자만</label><div><input id="arrival-postcode" readonly value="8120038"><button type="button" data-copy-target="arrival-postcode" aria-label="우편번호 · 숫자만 복사">복사</button></div></div><div class="copy-field "><label for="arrival-phone">일본 내 전화번호 · 숫자만</label><div><input id="arrival-phone" readonly value="0922921411"><button type="button" data-copy-target="arrival-phone" aria-label="일본 내 전화번호 · 숫자만 복사">복사</button></div></div><div class="copy-field "><label for="arrival-prefecture">도도부현 · Prefecture</label><div><input id="arrival-prefecture" readonly value="FUKUOKA KEN"><button type="button" data-copy-target="arrival-prefecture" aria-label="도도부현 · Prefecture 복사">복사</button></div></div><div class="copy-field "><label for="arrival-city">시·구 · City</label><div><input id="arrival-city" readonly value="FUKUOKA SHI HAKATA KU"><button type="button" data-copy-target="arrival-city" aria-label="시·구 · City 복사">복사</button></div></div><div class="copy-field "><label for="arrival-street">상세 주소 · Street address</label><div><input id="arrival-street" readonly value="5-1 GIONMACHI"><button type="button" data-copy-target="arrival-street" aria-label="상세 주소 · Street address 복사">복사</button></div></div><div class="copy-field "><label for="arrival-international">국제전화 표기</label><div><input id="arrival-international" readonly value="+81 92-292-1411"><button type="button" data-copy-target="arrival-international" aria-label="국제전화 표기 복사">복사</button></div></div><div class="copy-field wide"><label for="arrival-english">전체 영문 주소</label><div><input id="arrival-english" readonly value="5-1 Gion-machi, Hakata-ku, Fukuoka-shi, Fukuoka 812-0038, Japan"><button type="button" data-copy-target="arrival-english" aria-label="전체 영문 주소 복사">복사</button></div></div><div class="copy-field wide"><label for="arrival-japanese">일본어 주소 · 현지 확인용</label><div><input id="arrival-japanese" readonly value="〒812-0038 福岡県福岡市博多区祇園町5-1"><button type="button" data-copy-target="arrival-japanese" aria-label="일본어 주소 · 현지 확인용 복사">복사</button></div></div></div><details class="copy-all"><summary>숙소 정보 한 번에 복사하기</summary><textarea id="arrival-all" readonly rows="8" aria-label="첫날 숙소 전체 정보">Hotel: BOUNCEE by RIHGA Fukuoka Hakata
+<div data-booking="entry"><article class="arrival-card"><div class="arrival-heading"><div><p class="eyebrow">FIRST NIGHT · 12.17–18</p><h3>입국 정보 입력용 · 첫날 숙소</h3><p>바운시 바이 리가 후쿠오카 하카타<br><span>우편번호 812-0038 · 전화 092-292-1411</span></p></div><div class="arrival-actions"><a class="quiet vjw-link" href="https://www.vjw.digital.go.jp/main/#/vjwplo001" target="_blank" rel="noopener noreferrer" aria-label="비지트 재팬 웹 바로가기 (새 창)" title="비지트 재팬 웹 바로가기 (새 창)"><span>비지트 재팬 웹<span class="vjw-action"> 바로가기</span></span><svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 16 16 4M5 4h11v11"/></svg></a><button type="button" class="quiet" data-stay-map="bouncee">숙소 지도 보기</button></div></div><div class="copy-grid"><div class="copy-field wide"><label for="arrival-hotel">호텔명 · Hotel name</label><div><input id="arrival-hotel" readonly value="BOUNCEE by RIHGA Fukuoka Hakata"><button type="button" data-copy-target="arrival-hotel" aria-label="호텔명 · Hotel name 복사">복사</button></div></div><div class="copy-field "><label for="arrival-postcode">우편번호 · 숫자만</label><div><input id="arrival-postcode" readonly value="8120038"><button type="button" data-copy-target="arrival-postcode" aria-label="우편번호 · 숫자만 복사">복사</button></div></div><div class="copy-field "><label for="arrival-phone">일본 내 전화번호 · 숫자만</label><div><input id="arrival-phone" readonly value="0922921411"><button type="button" data-copy-target="arrival-phone" aria-label="일본 내 전화번호 · 숫자만 복사">복사</button></div></div><div class="copy-field "><label for="arrival-prefecture">도도부현 · Prefecture</label><div><input id="arrival-prefecture" readonly value="FUKUOKA KEN"><button type="button" data-copy-target="arrival-prefecture" aria-label="도도부현 · Prefecture 복사">복사</button></div></div><div class="copy-field "><label for="arrival-city">시·구 · City</label><div><input id="arrival-city" readonly value="FUKUOKA SHI HAKATA KU"><button type="button" data-copy-target="arrival-city" aria-label="시·구 · City 복사">복사</button></div></div><div class="copy-field "><label for="arrival-street">상세 주소 · Street address</label><div><input id="arrival-street" readonly value="5-1 GIONMACHI"><button type="button" data-copy-target="arrival-street" aria-label="상세 주소 · Street address 복사">복사</button></div></div><div class="copy-field "><label for="arrival-international">국제전화 표기</label><div><input id="arrival-international" readonly value="+81 92-292-1411"><button type="button" data-copy-target="arrival-international" aria-label="국제전화 표기 복사">복사</button></div></div><div class="copy-field wide"><label for="arrival-english">전체 영문 주소</label><div><input id="arrival-english" readonly value="5-1 Gion-machi, Hakata-ku, Fukuoka-shi, Fukuoka 812-0038, Japan"><button type="button" data-copy-target="arrival-english" aria-label="전체 영문 주소 복사">복사</button></div></div><div class="copy-field wide"><label for="arrival-japanese">일본어 주소 · 현지 확인용</label><div><input id="arrival-japanese" readonly value="〒812-0038 福岡県福岡市博多区祇園町5-1"><button type="button" data-copy-target="arrival-japanese" aria-label="일본어 주소 · 현지 확인용 복사">복사</button></div></div></div><details class="copy-all"><summary>숙소 정보 한 번에 복사하기</summary><textarea id="arrival-all" readonly rows="8" aria-label="첫날 숙소 전체 정보">Hotel: BOUNCEE by RIHGA Fukuoka Hakata
 Address: 5-1 Gion-machi, Hakata-ku, Fukuoka-shi, Fukuoka 812-0038, Japan
 Postal code: 8120038
 Prefecture: FUKUOKA KEN
@@ -1676,7 +1686,6 @@ $('#return-event').onclick=()=>closeMap();
 mobile.addEventListener('change',()=>closeMap(false));
 $$('[data-jump-day]').forEach(b=>b.onclick=()=>{closeMap(false);chooseDay(b.dataset.jumpDay);jump($('#explore'));});
 $$('[data-copy-target]').forEach(b=>b.onclick=()=>copyField(b));
-$('#print').onclick=()=>window.print();
 
 const groups=[
  ['출발 전','규슈 한눈에 보기',['kyushu']],
@@ -1736,7 +1745,7 @@ function navigate(hash,restore=true){
  $$('[data-screen]').forEach(el=>el.hidden=el.dataset.screen!==page);
  $$('.primary a').forEach(el=>{if(el.hash==='#'+page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
  if(key==='stay-culture'){readStory(stories.findIndex(v=>v.id==='ryokan'));return;}
- if(key==='checklist'||key==='explore'){if(key==='explore')closeMap(false);jump($('#'+key));return;}
+ if(key==='explore'){closeMap(false);jump($('#explore'));return;}
  if(!changed&&restore&&page==='home')closeMap(false);
  const pos=changed&&restore?screenScroll[page]:0;
  window.scrollTo({top:pos,behavior:'instant'});
