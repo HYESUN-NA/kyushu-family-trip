@@ -600,8 +600,6 @@ a,button,summary,select {touch-action:manipulation}
 }
 
 /* Nagasaki food guide */
-.food-intro{font-size:17px;color:var(--muted);margin:10px 0 0;line-height:1.6}
-.food-intro strong{font-weight:700;color:var(--ink)}
 .food-filter button b{margin-left:6px;font-size:.92em;font-weight:650;font-variant-numeric:tabular-nums}
 .food-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:14px}
 .eatery{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);min-width:0}
@@ -612,7 +610,7 @@ a,button,summary,select {touch-action:manipulation}
 .dish-info{flex:1;line-height:1.45;min-width:0;display:grid;gap:3px;letter-spacing:-.025em}
 .dish-info strong{font-size:21px;letter-spacing:-.04em}
 .dish-meta{font-size:14px;font-weight:550;color:var(--muted)}
-.eatery-name{font-size:16px}
+.dish-name{font-size:16px}
 .dish-expand{position:relative;border:1px solid var(--line);background:var(--paper);border-radius:50%;width:30px;height:30px;flex-shrink:0}
 .dish-expand::before,.dish-expand::after{content:'';background:currentColor;position:absolute;inset:calc(50% - 1px) calc(50% - 6px);border-radius:1px}
 .dish-expand::after{transform:rotate(90deg)}
@@ -623,13 +621,9 @@ a,button,summary,select {touch-action:manipulation}
 .dish-body p{margin:0 0 12px;font-size:16px;line-height:1.65}
 .dish-body .dish-address{color:var(--muted);font-size:14px;word-break:normal}
 .dish-links{display:flex;flex-wrap:wrap;gap:6px}
-.dish-links a,.food-tip a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-weight:650;font-size:14px;line-height:1.45;white-space:nowrap}
+.dish-links a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-weight:650;font-size:14px;line-height:1.45;white-space:nowrap}
 .dish-links a{border:1px solid var(--line);border-radius:24px;padding:6px 13px;text-decoration:none}
 .dish-links a:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
-.food-tip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;align-items:center;background:var(--soft);border-radius:var(--radius);padding:20px 24px;margin-top:22px}
-.food-tip h3{font-size:18px;margin:0}
-.food-tip p{grid-column:1;margin:0;font-size:16px}
-.food-tip a{grid-row:1/3;grid-column:2;justify-self:start}
 @media(max-width:1150px){
  .food-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
@@ -639,19 +633,15 @@ a,button,summary,select {touch-action:manipulation}
  .dish-art{width:48px;height:48px}
  .dish-info strong{font-size:18px}
  .dish-meta{font-size:13px}
- .eatery-name{font-size:15px}
+ .dish-name{font-size:15px}
  .dish-body{margin-inline:15px}
- .food-tip{display:block;padding:18px 18px 10px}
- .food-tip p{margin:6px 0}
 }
 @media(max-width:710px){
  .food-grid{grid-template-columns:minmax(0,1fr);gap:8px}
- .food-intro{font-size:15px;margin-top:8px}
  .food-guide .eyebrow{margin-bottom:6px}
  .food-filter{margin-bottom:14px}
  .eatery summary{padding:12px 14px}
  .dish-info{gap:1px}
- .food-tip{margin-top:14px}
 }
 @media(max-width:380px){
  .eatery summary{padding:12px 10px;gap:9px}
@@ -659,7 +649,58 @@ a,button,summary,select {touch-action:manipulation}
  .dish-expand{width:26px;height:26px}
  .dish-info strong{font-size:17px}
  .dish-meta{font-size:12px}
- .eatery-name{font-size:14px}
+ .dish-name{font-size:14px}
+}
+
+/* Named recommendations, followed by separate dessert options */
+.food-group h3{display:flex;align-items:center;gap:16px;margin:0 0 13px;font-size:20px;letter-spacing:-.04em}
+.food-group h3:after{content:"";height:1px;background:var(--line);flex:1}
+.food-group+.food-group{margin-top:30px}
+.food-grid .eatery-name small{font-size:.68em;font-weight:650;letter-spacing:.01em;white-space:nowrap;color:var(--muted)}
+.food-group .dish-info{gap:2px}
+.food-group .dish-info strong{font-size:clamp(18px,1.45vw,21px);line-height:1.45}
+.food-group .dish-art{width:56px;height:56px}
+.more-picks .dish-art{background:var(--ink);color:var(--accent)}
+.food-group summary{padding:19px 16px;gap:13px;scroll-margin-top:calc(var(--bar) + 80px)}
+.friend-note{border-left:3px solid var(--accent);padding:0 0 0 12px;margin:0 0 14px}
+.friend-note b{display:block;font-size:14px;margin-bottom:4px;font-weight:750}
+.friend-note p{margin:0}
+.more-picks .friend-note{border-color:var(--ink)}
+.dish-body .order-name{font-size:15px;padding:8px 10px;line-height:1.55;margin-top:13px;background:var(--paper);border-radius:8px;word-break:normal}
+.food-notes{margin:28px 0 15px;border-top:1px solid var(--line)}
+.taste-note{border-bottom:1px solid var(--line)}
+.taste-note summary{display:flex;justify-content:space-between;align-items:center;gap:14px;font-size:17px;font-weight:680;line-height:1.5;padding:15px 0;cursor:pointer;list-style:none;scroll-margin-top:calc(var(--bar) + 80px)}
+.taste-note summary::-webkit-details-marker{display:none}
+.taste-note summary::after{content:'+';flex:none;width:26px;line-height:26px;text-align:center;border-radius:50%;background:var(--soft);font-size:20px;font-weight:550}
+.taste-note[open] summary::after{content:'−';background:var(--accent)}
+.taste-note>div{padding-bottom:18px}
+.taste-note p{margin:0 0 12px;max-width:760px}
+@media (min-width:1151px) and (max-width:1250px),(min-width:851px) and (max-width:930px){
+ .food-group summary{gap:10px;padding-inline:13px}
+ .food-group .dish-art{width:50px;height:50px}
+}
+@media (max-width:850px){
+ .food-group h3{font-size:17px;margin-bottom:10px;gap:12px}
+ .food-group+.food-group{margin-top:22px}
+ .food-group summary{padding:13px 12px;gap:11px}
+ .food-group .dish-art{width:46px;height:46px}
+ .food-group .dish-info{gap:1px}
+ .food-group .dish-info strong{font-size:18px}
+ .taste-note summary{font-size:16px}
+ .food-notes{margin-top:21px}
+ .food-filter button{font-size:15px;padding-inline:5px;letter-spacing:-.025em}
+ .food-filter button b{margin-left:4px}
+}
+@media(max-width:380px){
+ .food-group summary{padding:12px 10px;gap:9px}
+ .food-group .dish-art{width:41px;height:41px}
+ .food-group .dish-info strong{font-size:17px}
+ .food-filter button{font-size:14px;padding-inline:3px}
+}
+@media(max-width:350px){
+ .food-filter button{font-size:13px}
+ .food-filter button b{margin-left:3px}
+ .food-group .dish-info strong{font-size:16px}
 }
 
 </style>
@@ -684,53 +725,101 @@ a,button,summary,select {touch-action:manipulation}
 <section data-screen="food" class="page-top food-guide" aria-labelledby="food-title" hidden>
 <div class="screen-title"><p class="eyebrow">NAGASAKI · FOOD GUIDE</p><h2 id="food-title">나가사키에서 뭐 먹을까요?</h2>
 </div>
-<nav class="booking-filter food-filter" aria-label="음식 종류"><button type="button" data-taste="all" aria-pressed="true">전체 <b>6</b></button><button type="button" data-taste="meal" aria-pressed="false">식사 <b>4</b></button><button type="button" data-taste="sweet" aria-pressed="false">디저트 <b>2</b></button></nav>
-<div class="food-grid">
-<article class="eatery" data-kind="meal">
-<details>
-<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h40c-1 10-8 16-20 16S5 31 4 21ZM16 36l-1 4h18l-1-4M12 21c0-6 7-9 12-3 3-6 12-5 13 3M23 18v3M16 12l24-7M17 14l25-4M11 16l-2-2M28 16l-1-3"/><path d="M11 26q2 4 6 5"/></svg></span>
-<span class="dish-info"><span class="dish-meta">글로버 가든 근처 · 11:30부터</span><strong>나가사키 짬뽕</strong><span class="eatery-name">시카이로</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
-<div class="dish-body"><p>나가사키 짬뽕을 처음 만든 집이에요. 중국인 유학생들이 한 그릇으로 든든하게 먹을 수 있도록 고기와 해산물, 채소를 함께 넣었대요. 한국 짬뽕보다 국물이 순해요.</p><p>일반 식당은 현장에서 자리를 안내해요. 글로버 가든과 가깝지만 대기가 길면 정원 구경이 빠듯해요.</p><p class="dish-address" lang="ja">四海樓<br>長崎市松が枝町4-5</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9B%9B%E6%B5%B7%E6%A8%93%20%E9%95%B7%E5%B4%8E%E5%B8%82%E6%9D%BE%E3%81%8C%E6%9E%9D%E7%94%BA4-5" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://shikairou.com/information/info/" target="_blank" rel="noopener noreferrer">식당 안내 <span aria-hidden="true">↗</span></a></div></div>
-</details>
-</article>
-<article class="eatery" data-kind="meal">
-<details>
-<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 29Q7 17 20 18q4 10-12 15L4 29Zm13 2q4-12 17-10 3 9-12 14l-5-4Zm8 2 3 3q13 0 16-11l-10-1M10 21l2 3m2-5 2 3m8 1 1 3m3-4 1 2M4 35c8 8 33 7 40-1M18 12c-4-4 4-5 1-9m7 12c-4-5 4-7 1-11"/></svg></span>
-<span class="dish-info"><span class="dish-meta">하마마치 · 11:30부터</span><strong>짬뽕과 군만두</strong><span class="eatery-name">헤이와로</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
-<div class="dish-body"><p>일행은 순한 짬뽕을, 매콤한 맛이 당기는 사람은 향신료를 넣은 탄탄면을 고를 수 있어요. 노릇하게 구운 만두도 한 접시 시켜서 나눠 먹기 좋아요.</p><p>메뉴판에서 ちゃんぽん은 짬뽕, 担々麺은 탄탄면이에요.</p><p class="dish-address" lang="ja">平和楼<br>長崎市万屋町4-3</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B9%B3%E5%92%8C%E6%A5%BC%20%E9%95%B7%E5%B4%8E%E5%B8%82%E4%B8%87%E5%B1%8B%E7%94%BA4-3" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.at-nagasaki.jp/gourmet/shop/5972/index.html" target="_blank" rel="noopener noreferrer">관광 안내 <span aria-hidden="true">↗</span></a></div></div>
-</details>
-</article>
-<article class="eatery" data-kind="meal">
+<nav class="booking-filter food-filter" aria-label="추천맛집 필터"><button type="button" data-taste="all" aria-pressed="true">전체 <b>12</b></button><button type="button" data-taste="friends" aria-pressed="false">친구 추천 <b>6</b></button><button type="button" data-taste="meal" aria-pressed="false">식사 <b>4</b></button><button type="button" data-taste="sweet" aria-pressed="false">디저트 <b>8</b></button></nav>
+<section class="food-group shared-picks"><h3>친구들이 알려준 곳</h3><div class="food-grid">
+<article class="eatery" data-origin="friends" data-kind="meal">
 <details>
 <summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24q0-9 20-9t20 9-20 10T4 24Zm1 4q1 11 19 11t19-11M10 24c0-3 4-5 12-5l12 1q7 5-3 8l-11 2q-10 0-10-6Zm5 4 3-8m3 9 3-9m3 9 3-9m-1-5-2-6 5 4 4-6v6l6-1-4 5"/></svg></span>
-<span class="dish-info"><span class="dish-meta">하마마치 · 11:30부터</span><strong>두툼한 등심 돈가스</strong><span class="eatery-name">카츠시카 하마노마치점</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
-<div class="dish-body"><p>나가사키현 미나미시마바라에서 키운 돼지고기를 써요. 고소한 지방과 살코기를 함께 맛보려면 두툼한 등심을, 기름기가 적은 부위를 좋아하면 안심을 골라보세요.</p><p>추천받은 곳은 하마마치 상점가에 있는 지점이에요. 등심은 ロース, 안심은 ヒレ로 적혀 있어요.</p><p class="dish-address" lang="ja">勝鹿 浜の町店<br>長崎市万屋町3-13 1F</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8B%9D%E9%B9%BF%20%E6%B5%9C%E3%81%AE%E7%94%BA%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E4%B8%87%E5%B1%8B%E7%94%BA3-13%201F" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.katsu-shika.com/tonkatsu" target="_blank" rel="noopener noreferrer">메뉴 보기 <span aria-hidden="true">↗</span></a></div></div>
+<span class="dish-info"><span class="dish-meta">하마마치 · 11:30부터</span><strong class="eatery-name">카츠시카 하마노마치점</strong><span class="dish-name">두툼한 등심 돈가스</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><div class="friend-note"><b>친구가 먹어 본 곳</b><p>고기 맛이 특히 기억에 남았다고 해요. 친구가 알려준 지점은 하마마치 상점가에 있어요.</p></div><p>나가사키현 미나미시마바라에서 키운 돼지고기를 써요. 지방이 고소한 두툼한 등심은 로스카쓰, 기름기가 적고 부드러운 안심은 히레카쓰예요.</p><p class="order-name" lang="ja">厚切り上ロースかつ · 豚ヒレかつ</p><p class="dish-address" lang="ja">勝鹿 浜の町店<br>長崎市万屋町3-13 1F</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8B%9D%E9%B9%BF%20%E6%B5%9C%E3%81%AE%E7%94%BA%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E4%B8%87%E5%B1%8B%E7%94%BA3-13%201F" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.katsu-shika.com/tonkatsu" target="_blank" rel="noopener noreferrer">메뉴 보기 <span aria-hidden="true">↗</span></a></div></div>
 </details>
 </article>
-<article class="eatery" data-kind="meal">
+<article class="eatery" data-origin="friends" data-kind="meal">
+<details>
+<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 29Q7 17 20 18q4 10-12 15L4 29Zm13 2q4-12 17-10 3 9-12 14l-5-4Zm8 2 3 3q13 0 16-11l-10-1M10 21l2 3m2-5 2 3m8 1 1 3m3-4 1 2M4 35c8 8 33 7 40-1M18 12c-4-4 4-5 1-9m7 12c-4-5 4-7 1-11"/></svg></span>
+<span class="dish-info"><span class="dish-meta">하마마치 · 11:30부터</span><strong class="eatery-name">헤이와로 <small>HEIWAROU</small></strong><span class="dish-name">나가사키 짬뽕과 군만두</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><div class="friend-note"><b>친구가 먹어 본 곳</b><p>친구가 짬뽕을 먹은 곳은 여기예요. 매운맛이 거의 없어서 한국 짬뽕과 확실히 달랐대요.</p></div><p>순한 국물이 당기면 짬뽕을, 향신료가 들어간 매콤한 면을 원하면 탄탄면을 골라 보세요. 큼직한 군만두는 한 접시 시켜서 다 같이 나눠 먹기 좋아요.</p><p class="order-name" lang="ja">ちゃんぽん · ジャンボ焼き餃子 · 担々麺</p><p class="dish-address" lang="ja">平和楼<br>長崎市万屋町4-3</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B9%B3%E5%92%8C%E6%A5%BC%20%E9%95%B7%E5%B4%8E%E5%B8%82%E4%B8%87%E5%B1%8B%E7%94%BA4-3" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.at-nagasaki.jp/gourmet/shop/5972/index.html" target="_blank" rel="noopener noreferrer">관광 안내 <span aria-hidden="true">↗</span></a></div></div>
+</details>
+</article>
+<article class="eatery" data-origin="friends" data-kind="meal">
+<details>
+<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h40c-1 10-8 16-20 16S5 31 4 21ZM16 36l-1 4h18l-1-4M12 21c0-6 7-9 12-3 3-6 12-5 13 3M23 18v3M16 12l24-7M17 14l25-4M11 16l-2-2M28 16l-1-3"/><path d="M11 26q2 4 6 5"/></svg></span>
+<span class="dish-info"><span class="dish-meta">글로버 가든 근처 · 11:30부터</span><strong class="eatery-name">시카이로</strong><span class="dish-name">원조 나가사키 짬뽕</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><div class="friend-note"><b>친구가 알려준 곳</b><p>나가사키 짬뽕으로 유명하다고 소개해 준 집이에요. 글로버 가든을 둘러보는 날 함께 들르기 좋은 위치예요.</p></div><p>이 집 창업자는 중국인 유학생들이 한 그릇으로 든든하게 먹을 수 있도록 고기와 해산물, 채소를 넣어 짬뽕을 만들었어요.</p><p>일반 식당은 현장에서 순서대로 자리를 안내해요. 11시 반에 문을 여니 들어가기 전 대기 시간을 확인해요.</p><p class="order-name" lang="ja">ちゃんぽん</p><p class="dish-address" lang="ja">四海樓<br>長崎市松が枝町4-5</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9B%9B%E6%B5%B7%E6%A8%93%20%E9%95%B7%E5%B4%8E%E5%B8%82%E6%9D%BE%E3%81%8C%E6%9E%9D%E7%94%BA4-5" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://shikairou.com/information/info/" target="_blank" rel="noopener noreferrer">식당 안내 <span aria-hidden="true">↗</span></a></div></div>
+</details>
+</article>
+<article class="eatery" data-origin="friends" data-kind="meal">
 <details>
 <summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22h22l-2 17H9L6 22Zm0 0c0-9 22-9 22 0M14 15v-4h6v4m11 10h12q-1 10-8 11h-6m2-16q2-4 6-1 3-2 5 3M11 26l2 9M4 39h39"/></svg></span>
-<span class="dish-info"><span class="dish-meta">하마마치 · 11:00부터</span><strong>달걀찜과 찜초밥</strong><span class="eatery-name">욧소 본점</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
-<div class="dish-body"><p>차완무시는 숟가락으로 떠먹는 부드러운 일본식 달걀찜이에요. 욧소는 식초로 간한 밥에 붕장어, 생선 고명과 달걀을 얹어 쪄낸 초밥을 곁들여요.</p><p>문을 열기 전부터 줄이 길었다는 후기가 있어요. 기다릴 시간을 먼저 물어보고 들어가요.</p><p class="dish-address" lang="ja">吉宗 本店<br>長崎市浜町8-9</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%89%E5%AE%97%20%E6%9C%AC%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E6%B5%9C%E7%94%BA8-9" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://yossou.co.jp/store/restaurant/" target="_blank" rel="noopener noreferrer">식당 안내 <span aria-hidden="true">↗</span></a></div></div>
+<span class="dish-info"><span class="dish-meta">하마마치 · 11:00부터</span><strong class="eatery-name">욧소 본점</strong><span class="dish-name">차완무시와 찜초밥</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><div class="friend-note"><b>친구가 전한 대기 팁</b><p>문을 열기 전에 갔는데도 줄이 길어서 일행은 맛보지 못했대요. 기다리는 시간을 먼저 물어보고 들어가요.</p></div><p>차완무시는 숟가락으로 떠먹는 부드러운 일본식 달걀찜이에요. 욧소의 대표 한 상에는 식초로 간한 밥에 붕장어, 생선 고명과 달걀을 얹어 쪄낸 초밥도 함께 나와요.</p><p class="order-name" lang="ja">茶碗むし · 蒸寿し</p><p class="dish-address" lang="ja">吉宗 本店<br>長崎市浜町8-9</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%89%E5%AE%97%20%E6%9C%AC%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E6%B5%9C%E7%94%BA8-9" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://yossou.co.jp/store/restaurant/" target="_blank" rel="noopener noreferrer">식당 안내 <span aria-hidden="true">↗</span></a></div></div>
 </details>
 </article>
-<article class="eatery" data-kind="sweet">
+<article class="eatery" data-origin="friends" data-kind="sweet">
 <details>
 <summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M7 23h34l-3 15H10L7 23Zm-1-4h36v4H6zM9 19C4 5 44 5 39 19M14 27l1 7m5-7v7m7-7v7m7-7-1 7M5 39h38M18 14h1m5-1h1m5 2h1"/></svg></span>
-<span class="dish-info"><span class="dish-meta">안경다리 근처 · 카페 11:30부터</span><strong>갓 구운 수플레</strong><span class="eatery-name">마망 가토</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
-<div class="dish-body"><p>주문을 받고 굽기 시작해서 약 30분 걸려요. 오븐에서 막 나왔을 때 높이 부풀어 오른 수플레를 따뜻할 때 한 숟갈 떠보세요.</p><p>잠깐 나갔다 와도 되는지 가게에 물어보고 안경다리까지 걸어볼까요? 물에 비친 두 아치가 동그란 안경처럼 보여요.</p><p class="dish-address" lang="ja">ママン・ガトー<br>長崎市古川町8-7</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%9E%E3%83%B3%E3%83%BB%E3%82%AC%E3%83%88%E3%83%BC%20%E9%95%B7%E5%B4%8E%E5%B8%82%E5%8F%A4%E5%B7%9D%E7%94%BA8-7" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9C%BC%E9%8F%A1%E6%A9%8B%20%E9%95%B7%E5%B4%8E%E5%B8%82%20%E9%AD%9A%E3%81%AE%E7%94%BA" target="_blank" rel="noopener noreferrer">안경다리 지도 <span aria-hidden="true">↗</span></a><a href="https://www.maman-gateau.com/about-mamangateau" target="_blank" rel="noopener noreferrer">카페 안내 <span aria-hidden="true">↗</span></a></div></div>
+<span class="dish-info"><span class="dish-meta">안경다리 근처 · 카페 11:30부터</span><strong class="eatery-name">마망 가토</strong><span class="dish-name">갓 구운 나가사키 수플레</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><div class="friend-note"><b>친구가 먹어 본 곳</b><p>수플레를 먼저 주문하고 근처를 둘러본 다음 돌아와서 먹었대요. 날이 맑으면 안경다리에서 사진을 찍어 보라고 했어요.</p></div><p>주문한 뒤 수플레가 나오기까지 약 30분 걸려요. 잠시 나갔다 와도 되는지, 몇 시에 돌아오면 좋을지 가게에 물어보세요.</p><p>안경다리는 두 아치가 강물에 비치면 동그란 안경처럼 보여요. 다리 위보다 강 건너에서 보면 그 모양이 잘 보여요.</p><p class="order-name" lang="ja">長崎スフレ</p><p class="dish-address" lang="ja">ママン・ガトー<br>長崎市古川町8-7</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%9E%E3%83%B3%E3%83%BB%E3%82%AC%E3%83%88%E3%83%BC%20%E9%95%B7%E5%B4%8E%E5%B8%82%E5%8F%A4%E5%B7%9D%E7%94%BA8-7" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9C%BC%E9%8F%A1%E6%A9%8B%20%E9%95%B7%E5%B4%8E%E5%B8%82%20%E9%AD%9A%E3%81%AE%E7%94%BA" target="_blank" rel="noopener noreferrer">안경다리 지도 <span aria-hidden="true">↗</span></a><a href="https://www.maman-gateau.com/about-mamangateau" target="_blank" rel="noopener noreferrer">카페 안내 <span aria-hidden="true">↗</span></a></div></div>
 </details>
 </article>
-<article class="eatery" data-kind="sweet">
+<article class="eatery" data-origin="friends" data-kind="sweet">
 <details>
 <summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17 31 8l12 7-26 10L5 17Zm0 0v16l12 8 26-10V15M17 25v16M5 21l12 8 26-10M5 30l12 8 26-10M11 15l12 8m-5-10 12 7m-5-10 12 7"/><circle cx="11" cy="28" r=".8"/><circle cx="25" cy="31" r=".8"/><circle cx="33" cy="28" r=".8"/></svg></span>
-<span class="dish-info"><span class="dish-meta">후나다이쿠마치 · 09:30부터</span><strong>선물용 카스텔라</strong><span class="eatery-name">후쿠사야 나가사키 본점</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
-<div class="dish-body"><p>촉촉한 카스텔라 밑바닥에 굵은 설탕인 자라메가 남아 있어요. 부드러운 빵과 사각사각 씹히는 설탕을 한입에 맛볼 수 있도록 아래쪽까지 같이 떼어 드세요.</p><p>본점에 갈 시간이 부족하면 글로버 가든 쪽 마쓰가에점에서도 살 수 있어요.</p><p class="dish-address" lang="ja">福砂屋 長崎本店<br>長崎市船大工町3-1</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E7%A0%82%E5%B1%8B%20%E9%95%B7%E5%B4%8E%E6%9C%AC%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E8%88%B9%E5%A4%A7%E5%B7%A5%E7%94%BA3-1" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E7%A0%82%E5%B1%8B%20%E6%9D%BE%E3%81%8C%E6%9E%9D%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E6%9D%BE%E3%81%8C%E6%9E%9D%E7%94%BA2-43" target="_blank" rel="noopener noreferrer">마쓰가에점 지도 <span aria-hidden="true">↗</span></a><a href="https://www.fukusaya.co.jp/store/kyushu.html" target="_blank" rel="noopener noreferrer">지점 안내 <span aria-hidden="true">↗</span></a></div></div>
+<span class="dish-info"><span class="dish-meta">후나다이쿠마치 · 09:30부터</span><strong class="eatery-name">후쿠사야 나가사키 본점</strong><span class="dish-name">자라메 카스텔라</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><div class="friend-note"><b>친구가 알려준 곳</b><p>나가사키 여행 기념으로 카스텔라를 사기 좋은 본점이에요. 간판에서 福砂屋 세 글자를 찾으면 돼요.</p></div><p>밑바닥에 남은 굵은 설탕을 자라메라고 해요. 아래쪽까지 한 번에 떼어 먹으면 부드러운 빵 사이로 설탕이 사각사각 씹혀요.</p><p>글로버 가든 근처에서 바로 사고 싶다면 마쓰가에점도 있어요.</p><p class="order-name" lang="ja">カステラ</p><p class="dish-address" lang="ja">福砂屋 長崎本店<br>長崎市船大工町3-1</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E7%A0%82%E5%B1%8B%20%E9%95%B7%E5%B4%8E%E6%9C%AC%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E8%88%B9%E5%A4%A7%E5%B7%A5%E7%94%BA3-1" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E7%A0%82%E5%B1%8B%20%E6%9D%BE%E3%81%8C%E6%9E%9D%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E6%9D%BE%E3%81%8C%E6%9E%9D%E7%94%BA2-43" target="_blank" rel="noopener noreferrer">마쓰가에점 지도 <span aria-hidden="true">↗</span></a><a href="https://www.fukusaya.co.jp/store/kyushu.html" target="_blank" rel="noopener noreferrer">지점 안내 <span aria-hidden="true">↗</span></a></div></div>
 </details>
 </article>
+</div></section>
+<section class="food-group more-picks"><h3>더 찾아본 디저트</h3><div class="food-grid">
+<article class="eatery" data-origin="extra" data-kind="sweet">
+<details>
+<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round"><path d="m4 16 28-6 11 7-28 7-11-8Zm0 0v14l11 9 28-7V17M15 24v15m-9-9 9 5 27-7M4 21l11 7 28-7"/><path d="M18 28q4 7 8-1m6-2q4 7 8-1M6 14l6-7 6 5 6-8 6 5"/></svg></span>
+<span class="dish-info"><span class="dish-meta">나카도리 상점가 · 10:00부터</span><strong class="eatery-name">카페 페스카</strong><span class="dish-name">카스텔라 후르츠 산도</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><div class="friend-note"><b>나가사키식 과일 샌드</b><p>식빵 대신 카스텔라 사이에 생크림과 제철 과일을 넣어요. 산도와 카스텔라가 둘 다 궁금할 때 한 번에 맛볼 수 있어요.</p></div><p>오랫동안 이 거리에서 과일을 팔아 온 가게가 운영하는 카페예요. 과일 종류는 계절에 따라 달라져요. 포장도 가능해요.</p><p class="order-name" lang="ja">カステラフルーツサンド</p><p class="dish-address" lang="ja">cafe pesca<br>長崎市諏訪町7-6</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=cafe%20pesca%20%E9%95%B7%E5%B4%8E%E5%B8%82%E8%AB%8F%E8%A8%AA%E7%94%BA7-6" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.at-nagasaki.jp/feature/choipaku2" target="_blank" rel="noopener noreferrer">관광 안내 <span aria-hidden="true">↗</span></a></div></div>
+</details>
+</article>
+<article class="eatery" data-origin="extra" data-kind="sweet">
+<details>
+<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round"><path d="M5 25 31 6l12 13-27 16L5 25Zm0 0v7l11 10 27-16v-7M16 35v7M11 21l10 10M19 15l10 11M26 10l10 11"/><path d="M22 31v6m9-11v6m7-10v6"/></svg></span>
+<span class="dish-info"><span class="dish-meta">나가사키역 · 08:30부터</span><strong class="eatery-name">선 우미노 <small>SUN UMINO</small></strong><span class="dish-name">후르츠 산도 포장</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><div class="friend-note"><b>역에서 간단히 포장할 때</b><p>과일과 크림을 식빵으로 감싼 후르츠 산도를 포장할 수 있어요. 나가사키역 가모메 시장 1층에 있어요.</p></div><p>나가사키역을 지날 때 들르기 좋아요. 같은 이름의 5층 카페도 있어요. 포장하려면 1층의 SUN UMINO 간판을 찾으세요.</p><p class="order-name" lang="ja">フルーツサンド</p><p class="dish-address" lang="ja">サン ウミノ<br>長崎市尾上町1-67 長崎街道かもめ市場 1F</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%82%B5%E3%83%B3%20%E3%82%A6%E3%83%9F%E3%83%8E%20%E9%95%B7%E5%B4%8E%E5%B8%82%E5%B0%BE%E4%B8%8A%E7%94%BA1-67%20%E9%95%B7%E5%B4%8E%E8%A1%97%E9%81%93%E3%81%8B%E3%82%82%E3%82%81%E5%B8%82%E5%A0%B4%201F" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.amu-n.co.jp/floor/detail/index_cd-000214.html" target="_blank" rel="noopener noreferrer">매장 안내 <span aria-hidden="true">↗</span></a></div></div>
+</details>
+</article>
+<article class="eatery" data-origin="extra" data-kind="sweet">
+<details>
+<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round"><path d="M9 31l3-16c0-6 24-6 24 0l3 16c1 8-31 8-30 0Zm3-16c0 6 24 6 24 0M10 24q4-5 7-1t7 0 6 0 8-1M8 29c-9 7 0 13 16 13s25-6 16-13"/><path d="m18 13 3-6 6 2-2 5m3-2 3-4 4 3"/></svg></span>
+<span class="dish-info"><span class="dish-meta">글로버 가든 근처 · 10:00부터</span><strong class="eatery-name">미나미야마테 푸딩</strong><span class="dish-name">스테인드글라스 푸딩</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><div class="friend-note"><b>글로버 가든 가는 길에</b><p>알록달록한 젤리가 성당의 색유리 창을 닮은 푸딩이 대표 메뉴예요. 바닐라 향을 좋아하면 부드러운 기본 푸딩도 좋아요.</p></div><p>본점은 오우라 천주당 쪽에 있어요. 마망 가토 근처에 있는 안경다리점은 낮 12시에 문을 열어요. 들르는 동네에 맞춰 한 곳만 골라요.</p><p class="order-name" lang="ja">ステンドグラスプリン · なめらかプリン</p><p class="dish-address" lang="ja">長崎南山手プリン 本店<br>長崎市南山手町2-11</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%95%B7%E5%B4%8E%E5%8D%97%E5%B1%B1%E6%89%8B%E3%83%97%E3%83%AA%E3%83%B3%20%E6%9C%AC%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E5%8D%97%E5%B1%B1%E6%89%8B%E7%94%BA2-11" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%95%B7%E5%B4%8E%E5%8D%97%E5%B1%B1%E6%89%8B%E3%83%97%E3%83%AA%E3%83%B3%20%E7%9C%BC%E9%8F%A1%E6%A9%8B%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E5%8F%A4%E5%B7%9D%E7%94%BA8-6" target="_blank" rel="noopener noreferrer">안경다리점 지도 <span aria-hidden="true">↗</span></a><a href="https://nagasaki-pudding.com/" target="_blank" rel="noopener noreferrer">지점 안내 <span aria-hidden="true">↗</span></a></div></div>
+</details>
+</article>
+<article class="eatery" data-origin="extra" data-kind="sweet">
+<details>
+<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round"><path d="M5 21 28 9l15 8-24 13-14-9Zm0 0v11l14 9 24-13V17M19 30v11M6 26l13 8 24-12M13 17l14 8M21 13l13 8M11 25l24-12"/><path d="m13 9-4-5m10 2 1-4"/></svg></span>
+<span class="dish-info"><span class="dish-meta">우오노마치 · 09:00부터</span><strong class="eatery-name">쇼오켄 본점</strong><span class="dish-name">초콜릿 카스텔라</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><div class="friend-note"><b>카스텔라에 초콜릿을 더하면</b><p>쇼오켄은 메이지 시대에 이미 초콜릿을 넣은 카스텔라를 만들었어요. 당시 붙인 이름인 ‘초코라테’를 지금도 써요.</p></div><p>1층에서 선물용으로 사거나, 2층 카페 세비리야에서 커피와 함께 맛볼 수 있어요. 카페는 오전 10시부터예요.</p><p class="order-name" lang="ja">チョコラーテ</p><p class="dish-address" lang="ja">松翁軒 本店<br>長崎市魚の町3-19</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%9D%BE%E7%BF%81%E8%BB%92%20%E6%9C%AC%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E9%AD%9A%E3%81%AE%E7%94%BA3-19" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://shooken.com/ayumi/" target="_blank" rel="noopener noreferrer">가게 이야기 <span aria-hidden="true">↗</span></a><a href="https://shooken.com/sevilla/" target="_blank" rel="noopener noreferrer">본점 안내 <span aria-hidden="true">↗</span></a></div></div>
+</details>
+</article>
+<article class="eatery" data-origin="extra" data-kind="sweet">
+<details>
+<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round"><path d="m10 18 20-9c6-3 14 3 14 12 0 5-2 8-6 10l-19 8M6 30c-3-13 10-19 17-8 7 11-2 22-11 16q-5-3-6-8Zm4-2c-1-9 9-7 10 1 1 8-9 6-7-1m11-4 17-8m-15 13 17-8"/></svg></span>
+<span class="dish-info"><span class="dish-meta">에도마치 · 09:00부터</span><strong class="eatery-name">분메이도 총본점</strong><span class="dish-name">낱개 포장 카스텔라 롤</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><div class="friend-note"><b>여러 사람에게 나눠 줄 선물</b><p>카스텔라를 도라야키의 얇은 반죽으로 한 번 더 감싼 과자예요. 겉은 쫀득하고 속은 폭신해요.</p></div><p>기본 카스텔라와 롤을 구분할 때는 이름 끝에 ‘巻’이 붙어 있는지 보세요. 낱개 포장이라 한 사람씩 나눠 주기 편해요.</p><p class="order-name" lang="ja">カステラ巻</p><p class="dish-address" lang="ja">文明堂総本店 本店<br>長崎市江戸町1-1</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%96%87%E6%98%8E%E5%A0%82%E7%B7%8F%E6%9C%AC%E5%BA%97%20%E6%9C%AC%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E6%B1%9F%E6%88%B8%E7%94%BA1-1" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://bunmeido.ne.jp/faq/" target="_blank" rel="noopener noreferrer">제품 안내 <span aria-hidden="true">↗</span></a><a href="https://bunmeido.ne.jp/shops/" target="_blank" rel="noopener noreferrer">지점 안내 <span aria-hidden="true">↗</span></a></div></div>
+</details>
+</article>
+<article class="eatery" data-origin="extra" data-kind="sweet">
+<details>
+<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round"><path d="M4 27 31 8q10 5 12 16L4 27v10l39-3V24M4 33l39-3M16 19l18-2m-8-4 4-1"/><ellipse cx="27" cy="21" rx="3" ry="1.4"/><ellipse cx="35" cy="13" rx="2.5" ry="1.2"/></svg></span>
+<span class="dish-info"><span class="dish-meta">글로버 가든 오르막길</span><strong class="eatery-name">세이후도 글로버자카점</strong><span class="dish-name">치즈 카스텔라</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><div class="friend-note"><b>고소한 맛이 좋다면</b><p>오우라 천주당과 글로버 가든으로 올라가는 길 중간에 있는 카스텔라 전문점이에요. 기본 카스텔라와 치즈 카스텔라를 비교해 보세요.</p></div><p>미나미야마테 푸딩 본점과 같은 거리라 간식과 선물을 함께 고르기 편해요. 가게에서 안내하는 영업시간이 페이지마다 달라 방문 전 확인해 주세요.</p><p class="order-name" lang="ja">チーズカステラ</p><p class="dish-address" lang="ja">清風堂 グラバー坂店<br>長崎市南山手町2-6</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B8%85%E9%A2%A8%E5%A0%82%20%E3%82%B0%E3%83%A9%E3%83%90%E3%83%BC%E5%9D%82%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E5%8D%97%E5%B1%B1%E6%89%8B%E7%94%BA2-6" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.seifudo.jp/store/" target="_blank" rel="noopener noreferrer">매장 안내 <span aria-hidden="true">↗</span></a></div></div>
+</details>
+</article>
+</div></section>
+<div class="food-notes"><details class="taste-note" data-tip="meal"><summary>차이나타운에서 만두와 마파두부 먹기</summary><div><p>친구들은 신치 차이나타운에서 만두와 마파두부를 맛있게 먹었대요. 우리 점심 후보인 가이라쿠엔에도 물만두(水餃子), 새우 찐만두(エビ蒸し餃子), 마파두부(麻婆豆腐)가 있어요. 다섯 명이 짬뽕에 곁들여 나눠 먹기 좋아요.</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%95%B7%E5%B4%8E%E6%96%B0%E5%9C%B0%E4%B8%AD%E8%8F%AF%E8%A1%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E6%96%B0%E5%9C%B0%E7%94%BA" target="_blank" rel="noopener noreferrer">차이나타운 지도 <span aria-hidden="true">↗</span></a><a href="https://www.kairakuen.tv/menu/" target="_blank" rel="noopener noreferrer">가이라쿠엔 메뉴 <span aria-hidden="true">↗</span></a></div></div></details>
+<details class="taste-note" data-tip="sweet"><summary>카스텔라 네 곳, 어디가 좋을까요?</summary><div><p>설탕이 사각사각 씹히는 기본 맛은 후쿠사야, 진한 초콜릿 맛은 쇼오켄, 낱개로 나눠 줄 선물은 분메이도, 고소한 치즈 맛은 세이후도가 잘 어울려요. 글로버 가든 주변에서는 세이후도와 후쿠사야 마쓰가에점을 찾아보세요.</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E7%A0%82%E5%B1%8B%20%E6%9D%BE%E3%81%8C%E6%9E%9D%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E6%9D%BE%E3%81%8C%E6%9E%9D%E7%94%BA2-43" target="_blank" rel="noopener noreferrer">후쿠사야 마쓰가에점 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E6%B8%85%E9%A2%A8%E5%A0%82%20%E3%82%B0%E3%83%A9%E3%83%90%E3%83%BC%E5%9D%82%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E5%8D%97%E5%B1%B1%E6%89%8B%E7%94%BA2-6" target="_blank" rel="noopener noreferrer">세이후도 글로버자카점 <span aria-hidden="true">↗</span></a></div></div></details>
+<details class="taste-note" data-tip="sweet"><summary>12월 18일 후르츠 산도 가게 휴무 안내</summary><div><p>커피 후지오(珈琲冨士男)는 매장 공사로 12월 14일부터 18일까지 쉬어요. 안경다리 쪽에서는 카페 페스카, 나가사키역에서는 선 우미노에서 후르츠 산도를 찾아보세요.</p><div class="dish-links"><a href="https://www.coffee-fujio.net/" target="_blank" rel="noopener noreferrer">후지오 휴무 공지 <span aria-hidden="true">↗</span></a></div></div></details>
+<details class="taste-note" data-tip="walk"><summary>식후 산책은 안경다리와 나가사키항</summary><div><p>수플레를 기다리는 동안엔 안경다리에서 물에 비친 아치를 찍어 보세요. 친구들이 추천한 항구 산책을 하고 싶다면 데지마 워프 옆 미즈베노모리 공원도 좋아요. 바다를 바라보며 운하를 따라 걸을 수 있어요.</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9C%BC%E9%8F%A1%E6%A9%8B%20%E9%95%B7%E5%B4%8E%E5%B8%82%20%E9%AD%9A%E3%81%AE%E7%94%BA" target="_blank" rel="noopener noreferrer">안경다리 지도 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%95%B7%E5%B4%8E%E6%B0%B4%E8%BE%BA%E3%81%AE%E6%A3%AE%E5%85%AC%E5%9C%92%20%E9%95%B7%E5%B4%8E%E5%B8%82" target="_blank" rel="noopener noreferrer">공원 지도 <span aria-hidden="true">↗</span></a><a href="https://www.at-nagasaki.jp/spot/61026" target="_blank" rel="noopener noreferrer">공원 안내 <span aria-hidden="true">↗</span></a></div></div></details>
 </div>
-<aside class="food-tip"><h3>신치 차이나타운에서 나눠 먹기</h3><p>짬뽕에 교자와 마파두부를 한 접시씩 곁들여도 좋아요. 12시 10분에 글로버 가든으로 출발하니, 11시 반에 여는 곳은 대기 시간을 먼저 확인해요.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%95%B7%E5%B4%8E%E6%96%B0%E5%9C%B0%E4%B8%AD%E8%8F%AF%E8%A1%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E6%96%B0%E5%9C%B0%E7%94%BA" target="_blank" rel="noopener noreferrer">차이나타운 지도 <span aria-hidden="true">↗</span></a></aside>
-<p class="secondary">시간은 평소 점심 영업이나 판매를 시작하는 시각이에요. 가게를 눌러 지도와 영업 안내를 확인하세요.</p></section>
+<p class="secondary">가게를 누르면 추천 메뉴와 일본어 메뉴명, 구글 지도가 나와요. 영업시간과 당일 판매 여부는 방문 전에 확인해 주세요.</p></section>
 <div data-screen="bookings" class="bookings page-top" hidden>
 <div class="screen-title"><p class="eyebrow">RESERVATION NOTES</p><h2>예약 정보 모아보기</h2></div>
 <nav class="booking-filter" aria-label="예약 종류"><button data-cat="entry">입국 신고</button><button data-cat="travel">항공·렌터카</button><button data-cat="hotels">숙소</button><button data-cat="food">식당</button></nav>
@@ -1876,8 +1965,17 @@ function setBooking(cat){
 }
 function setTaste(kind){
  $$('[data-taste]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.taste===kind)));
- $$('[data-kind]').forEach(card=>card.hidden=kind!=='all'&&card.dataset.kind!==kind);
- $('.food-tip').hidden=kind==='sweet';
+ $$('.food-group').forEach(group=>{
+  const cards=[...group.querySelectorAll('[data-kind]')];
+  cards.forEach(card=>{
+   card.hidden=kind!=='all' && card.dataset.kind!==kind && card.dataset.origin!==kind;
+  });
+  group.hidden=cards.every(card=>card.hidden);
+ });
+ $$('.food-notes [data-tip]').forEach(note=>{
+  const topic=note.dataset.tip;
+  note.hidden=!(topic==='walk'||kind==='all'||kind===topic||(kind==='friends'&&topic==='meal'));
+ });
 }
 // If a sticky toolbar is pinned, put the new content directly under it.
 // Leave the page still when switching categories near the top.
