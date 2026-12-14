@@ -52,7 +52,7 @@ button, input, textarea, select { font: inherit; }
 button { color: inherit; cursor: pointer; }
 button, a { -webkit-tap-highlight-color: transparent; }
 a { color: inherit; text-underline-offset: 5px; text-decoration-color: #999993; }
-a:hover { text-decoration-color: currentColor; }
+@media (hover:hover) and (pointer:fine) { a:hover { text-decoration-color: currentColor; } }
 button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, textarea:focus-visible, [tabindex]:focus-visible {
   outline: 2px solid var(--ink); outline-offset: 4px;
 }
@@ -65,7 +65,7 @@ button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visibl
 .topdate { font-size: 14px; white-space: nowrap; }
 .booking-shortcut { font-size: 14px; font-weight: 700; text-decoration: none; white-space: nowrap; }
 .quiet { border: 1px solid var(--ink); background: transparent; border-radius: 100px; padding: 9px 15px; font-size: 14px; font-weight: 600; }
-.quiet:hover { background: var(--accent); }
+@media (hover:hover) and (pointer:fine) { .quiet:hover { background: var(--accent); } }
 .hero { display: flex; justify-content: space-between; align-items: center; gap: 48px; padding: 45px 0 34px; }
 .hero>div:first-child { min-width: 0; }
 .eyebrow { font-size: 12px; letter-spacing: .14em; line-height: 1.5; font-weight: 700; margin: 0 0 12px; }
@@ -88,7 +88,7 @@ h3 { font-size: 21px; line-height: 1.45; font-weight: 700; letter-spacing: -.03e
 .route-select { margin: 24px 0 40px; }
 .route-summary { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
 .route-summary button { text-align: left; padding: 18px; border: 1px solid transparent; border-radius: var(--radius); background: var(--soft); transition: background .15s, border-color .15s; }
-.route-summary button:hover { border-color: var(--ink); }
+@media (hover:hover) and (pointer:fine) { .route-summary button:hover { border-color: var(--ink); } }
 .route-summary button[aria-pressed=true] { background: var(--accent); border-color: var(--accent); }
 .route-summary span { font-size: 14px; font-weight: 750; }
 .route-summary b { display: block; font-size: 18px; line-height: 1.5; margin: 10px 0 6px; letter-spacing: -.03em; }
@@ -98,7 +98,7 @@ h3 { font-size: 21px; line-height: 1.45; font-weight: 700; letter-spacing: -.03e
 .schedule-heading { margin: 0 0 20px; }
 .days { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 18px; }
 .days button { min-height: 58px; border: 1px solid var(--line); border-radius: 10px; background: transparent; font-size: 25px; font-weight: 650; }
-.days button:hover { border-color: var(--ink); }
+@media (hover:hover) and (pointer:fine) { .days button:hover { border-color: var(--ink); } }
 .days span { font-size: 14px; font-weight: 500; margin-left: 9px; }
 .days button.active { color: var(--accent); background: var(--ink); border-color: var(--ink); }
 .days button.active span { color: #fff; }
@@ -119,7 +119,7 @@ h3 { font-size: 21px; line-height: 1.45; font-weight: 700; letter-spacing: -.03e
 .history-toggle summary::after { content: '+'; flex: 0 0 24px; height: 24px; text-align: center; line-height: 24px; border-radius: 50%; background: var(--accent); color: var(--ink); font-size: 20px; font-weight: 500; }
 .history-toggle[open] summary::after { content: '−'; }
 .history-toggle[open] summary { border-bottom: 1px solid var(--line); }
-.history-toggle summary:hover { background: #eeeee8; }
+@media (hover:hover) and (pointer:fine) { .history-toggle summary:hover { background: #eeeee8; } }
 .history-toggle summary:focus-visible, .distance-help summary:focus-visible { outline: 2px solid var(--ink); outline-offset: -4px; }
 .history-content { padding: 16px; }
 .history-content section + section { margin-top: 20px; }
@@ -155,9 +155,9 @@ h3 { font-size: 21px; line-height: 1.45; font-weight: 700; letter-spacing: -.03e
 .event h4 { font-size: 17px; line-height: 1.5; font-weight: 750; margin: 0 0 6px; }
 .event p { color: var(--muted); font-size: 16px; line-height: 1.7; margin: 0; }
 .place-page { text-decoration: none; }
-.place-page:hover { text-decoration: underline; }
+@media (hover:hover) and (pointer:fine) { .place-page:hover { text-decoration: underline; } }
 .event .inline-map { display: inline-block; font-size: 14px; font-weight: 600; text-align: left; padding: 4px 10px; border: 1px solid var(--line); border-radius: 100px; background: #f7f7f4; margin-top: 10px; }
-.event .inline-map:hover { background: var(--accent); border-color: var(--ink); }
+@media (hover:hover) and (pointer:fine) { .event .inline-map:hover { background: var(--accent); border-color: var(--ink); } }
 .status { display: inline-block; font-size: 13px; font-weight: 600; line-height: 1.5; padding: 2px 6px; border-radius: 4px; margin-left: 7px; vertical-align: 1px; white-space: nowrap; }
 .confirmed { background: var(--accent); }
 .proposed { background: var(--soft); }
@@ -171,7 +171,7 @@ h3 { font-size: 21px; line-height: 1.45; font-weight: 700; letter-spacing: -.03e
 .map-help { color: var(--muted); font-size: 14px; margin: 0; padding: 0 24px 16px; }
 #place-picker { display: flex; flex-wrap: wrap; gap: 7px; padding: 2px 22px 18px; max-height: 140px; overflow-y: auto; }
 .place-chip { min-height: 38px; padding: 6px 11px; font-size: 14px; border: 1px solid var(--line); border-radius: 100px; background: transparent; text-align: left; }
-.place-chip:hover { border-color: var(--ink); }
+@media (hover:hover) and (pointer:fine) { .place-chip:hover { border-color: var(--ink); } }
 .place-chip.active { background: var(--accent); border-color: var(--ink); font-weight: 700; }
 .google-map-frame { display: block; width: 100%; height: 375px; border: 0; background: var(--soft); }
 .google-map-note { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 15px; padding: 12px 22px; font-size: 14px; color: var(--muted); border-bottom: 1px solid var(--line); }
@@ -185,7 +185,7 @@ h3 { font-size: 21px; line-height: 1.45; font-weight: 700; letter-spacing: -.03e
 .place-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
 .place-actions a { display: block; text-decoration: none; font-size: 14px; font-weight: 600; border: 1px solid var(--ink); border-radius: 100px; padding: 8px 13px; }
 .place-actions a:first-child { background: var(--ink); color: var(--surface); }
-.place-actions a:hover { background: var(--accent); color: var(--ink); }
+@media (hover:hover) and (pointer:fine) { .place-actions a:hover { background: var(--accent); color: var(--ink); } }
 .extra, .bookings { padding-top: 58px; }
 .story-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
 .story-grid article { background: var(--surface); border: 1px solid var(--line); border-top: 3px solid var(--ink); border-radius: 0 0 var(--radius) var(--radius); padding: 25px; }
@@ -208,7 +208,7 @@ h3 { font-size: 21px; line-height: 1.45; font-weight: 700; letter-spacing: -.03e
 .arrival-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .arrival-actions .quiet { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; white-space: nowrap; }
 .arrival-actions .vjw-link { gap: 6px; font-weight: 700; color: var(--ink); text-decoration: none; background: var(--accent); border-color: var(--accent); }
-.arrival-actions .vjw-link:hover { border-color: var(--ink); }
+@media (hover:hover) and (pointer:fine) { .arrival-actions .vjw-link:hover { border-color: var(--ink); } }
 @media (max-width: 850px) {
   .arrival-heading { display: block; }
   .arrival-actions { margin-top: 16px; }
@@ -225,7 +225,7 @@ h3 { font-size: 21px; line-height: 1.45; font-weight: 700; letter-spacing: -.03e
 .copy-field>div { display: flex; border: 1px solid var(--line); background: #f6f6f3; border-radius: 8px; overflow: hidden; }
 .copy-field input { min-width: 0; width: 100%; padding: 12px; font-size: 16px; line-height: 1.6; color: var(--ink); border: 0; border-radius: 0; background: transparent; }
 .copy-field button { border: 0; border-left: 1px solid var(--line); background: var(--soft); font-size: 14px; font-weight: 700; padding: 0 15px; min-width: 66px; flex-shrink: 0; }
-.copy-field button:hover { background: var(--accent); }
+@media (hover:hover) and (pointer:fine) { .copy-field button:hover { background: var(--accent); } }
 .copy-all { margin-top: 24px; }
 .copy-all summary { font-size: 16px; font-weight: 650; cursor: pointer; }
 .copy-all textarea { display: block; width: 100%; min-height: 230px; resize: vertical; padding: 15px; border: 1px solid var(--line); border-radius: 8px; background: #f6f6f3; font-size: 16px; line-height: 1.65; color: var(--ink); margin: 14px 0; }
@@ -389,8 +389,8 @@ body {word-break:keep-all;overflow-wrap:anywhere}
 .site-header .topbar{height:var(--bar);padding-top:0;padding-bottom:0;gap:12px;border:0}
 .primary,.booking-filter{display:flex;align-items:center;gap:5px}
 .primary a,.booking-filter button{border:0;background:transparent;border-radius:100px;padding:10px 22px;font-size:16px;font-weight:650;line-height:1.5;text-decoration:none;white-space:nowrap;color:var(--muted)}
-.primary a:hover,.booking-filter button:hover{background:var(--soft);color:var(--ink)}
-.primary a[aria-current],.booking-filter [aria-pressed=true]{color:var(--ink);background:var(--accent)}
+@media (hover:hover) and (pointer:fine) { .primary a:not([aria-current]):hover,.booking-filter button[aria-pressed=false]:hover{background:var(--surface);color:var(--ink)} }
+.primary a[aria-current],.booking-filter button[aria-pressed=true]{color:var(--ink);background:var(--accent)}
 .year{font-weight:550;letter-spacing:.04em}
 .page-top{padding-top:40px;min-height:68vh}
 .screen-title{margin-bottom:28px}
@@ -431,7 +431,7 @@ body {word-break:keep-all;overflow-wrap:anywhere}
 .contents summary:after{content:'+';margin-left:auto}
 .contents [open] summary:after{content:'−'}
 .contents button{display:flex;align-items:center;gap:13px;text-align:left;width:100%;padding:8px 12px;border-radius:8px;border:0;background:none}
-.contents button:hover{background:var(--soft)}
+@media (hover:hover) and (pointer:fine) { .contents button:hover{background:var(--soft)} }
 .contents button[aria-current]{background:var(--accent);font-weight:700}
 .contents small{font-size:13px;font-weight:700}
 .mobile-index{display:none}
@@ -571,12 +571,103 @@ body {word-break:keep-all;overflow-wrap:anywhere}
 
 @media screen and (max-width:850px){ .show-map #return-event{display:block} .show-map .map-header{padding-top:16px} }
 
+/* Touch targets and pinned filters */
+a,button,summary,select {touch-action:manipulation}
+.primary a,.booking-filter button,.brand {min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.primary a,.booking-filter button,.day-controls button {-webkit-appearance:none;appearance:none;-webkit-user-select:none;user-select:none}
+.booking-filter button[aria-pressed=true],.primary a[aria-current] {font-weight:750}
+.booking-filter button:active,.primary a:active,.days button:active,.place-chip:active,.eatery summary:active {box-shadow:inset 0 0 0 2px var(--ink)}
+.booking-filter button {transition:none}
+@media screen {
+ .page-top.bookings,.page-top.food-guide {min-height:100vh;min-height:100svh}
+}
+@media(max-width:850px){
+ .event .inline-map,.place-chip,#condense,.booking-grid h3 button,.copy-all summary,.distance-help summary{min-height:44px}
+ .distance-row a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+ .copy-all summary,.distance-help summary {padding-block:9px}
+}
+@media(max-width:470px){
+ .wordmark{display:none}
+ .site-header .topbar{gap:6px;padding-inline:10px}
+ .brand{min-width:42px}
+ .primary{flex:1;max-width:328px;justify-content:space-between}
+ .primary a{min-width:44px;padding-inline:10px;letter-spacing:-.025em}
+}
+@media(max-width:359px){
+ .site-header .topbar{padding-inline:5px;gap:2px}
+ .primary a{padding-inline:6px}
+ .booking-filter button{padding-inline:3px}
+}
+
+/* Nagasaki food guide */
+.food-intro{font-size:17px;color:var(--muted);margin:10px 0 0;line-height:1.6}
+.food-intro strong{font-weight:700;color:var(--ink)}
+.food-filter button b{margin-left:6px;font-size:.92em;font-weight:650;font-variant-numeric:tabular-nums}
+.food-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:14px}
+.eatery{border:1px solid var(--line);background:var(--surface);border-radius:var(--radius);min-width:0}
+.eatery summary{display:flex;align-items:center;gap:16px;cursor:pointer;list-style:none;padding:24px 20px;border-radius:var(--radius);-webkit-tap-highlight-color:transparent}
+.eatery summary::-webkit-details-marker{display:none}
+.dish-art{background:var(--accent);color:var(--ink);width:64px;height:64px;flex-shrink:0;display:grid;place-items:center;border-radius:50%}
+.dish-art svg{width:71%;height:71%}
+.dish-info{flex:1;line-height:1.45;min-width:0;display:grid;gap:3px;letter-spacing:-.025em}
+.dish-info strong{font-size:21px;letter-spacing:-.04em}
+.dish-meta{font-size:14px;font-weight:550;color:var(--muted)}
+.eatery-name{font-size:16px}
+.dish-expand{position:relative;border:1px solid var(--line);background:var(--paper);border-radius:50%;width:30px;height:30px;flex-shrink:0}
+.dish-expand::before,.dish-expand::after{content:'';background:currentColor;position:absolute;inset:calc(50% - 1px) calc(50% - 6px);border-radius:1px}
+.dish-expand::after{transform:rotate(90deg)}
+.eatery details[open] .dish-expand::after{display:none}
+.eatery details[open] .dish-expand{background:var(--ink);color:var(--accent);border-color:var(--ink)}
+@media(hover:hover) and (pointer:fine){.eatery:has(summary:hover){border-color:var(--ink)}.dish-links a:hover{border-color:var(--ink)}}
+.dish-body{border-top:1px solid var(--line);margin:0 20px;padding:16px 0 20px}
+.dish-body p{margin:0 0 12px;font-size:16px;line-height:1.65}
+.dish-body .dish-address{color:var(--muted);font-size:14px;word-break:normal}
+.dish-links{display:flex;flex-wrap:wrap;gap:6px}
+.dish-links a,.food-tip a{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;font-weight:650;font-size:14px;line-height:1.45;white-space:nowrap}
+.dish-links a{border:1px solid var(--line);border-radius:24px;padding:6px 13px;text-decoration:none}
+.dish-links a:first-child{background:var(--ink);color:#fff;border-color:var(--ink)}
+.food-tip{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 32px;align-items:center;background:var(--soft);border-radius:var(--radius);padding:20px 24px;margin-top:22px}
+.food-tip h3{font-size:18px;margin:0}
+.food-tip p{grid-column:1;margin:0;font-size:16px}
+.food-tip a{grid-row:1/3;grid-column:2;justify-self:start}
+@media(max-width:1150px){
+ .food-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:850px){
+ .food-grid{gap:10px}
+ .eatery summary{padding:16px 14px;gap:12px}
+ .dish-art{width:48px;height:48px}
+ .dish-info strong{font-size:18px}
+ .dish-meta{font-size:13px}
+ .eatery-name{font-size:15px}
+ .dish-body{margin-inline:15px}
+ .food-tip{display:block;padding:18px 18px 10px}
+ .food-tip p{margin:6px 0}
+}
+@media(max-width:710px){
+ .food-grid{grid-template-columns:minmax(0,1fr);gap:8px}
+ .food-intro{font-size:15px;margin-top:8px}
+ .food-guide .eyebrow{margin-bottom:6px}
+ .food-filter{margin-bottom:14px}
+ .eatery summary{padding:12px 14px}
+ .dish-info{gap:1px}
+ .food-tip{margin-top:14px}
+}
+@media(max-width:380px){
+ .eatery summary{padding:12px 10px;gap:9px}
+ .dish-art{width:42px;height:42px}
+ .dish-expand{width:26px;height:26px}
+ .dish-info strong{font-size:17px}
+ .dish-meta{font-size:12px}
+ .eatery-name{font-size:14px}
+}
+
 </style>
 </head>
 <body>
 <header class="site-header"><div class="topbar">
 <a class="brand" href="#home" aria-label="우리가족의 겨울 큐슈 여행 홈"><span class="brand-icon">旅</span><span class="wordmark"><span>OUR </span>KYUSHU<span> DAYS</span></span></a>
-<nav class="primary" aria-label="주 메뉴"><a href="#home" aria-current="page">일정</a><a href="#stories">이야기</a><a href="#bookings">예약 정보</a></nav>
+<nav class="primary" aria-label="주 메뉴"><a href="#home" aria-current="page">일정</a><a href="#stories">이야기</a><a href="#food">추천맛집</a><a href="#bookings">예약 정보</a></nav>
 </div></header>
 <main>
 <div data-screen="home"><section class="hero"><div><p class="eyebrow">FUKUOKA · NAGASAKI · UNZEN · ARITA</p><h1>우리가족의<br><em>겨울 큐슈 여행</em></h1><p class="intro">오래된 도시의 이야기를 듣고, 온천에서 쉬고,<br>마음에 드는 그릇 하나를 만나는 가족 여행.</p></div><div class="tripcard"><span class="smallcap">DECEMBER <span class="year">2026</span></span><div class="tripdates">17<span>목</span><i>—</i>20<span>일</span></div><div class="tripstats"><span>3박 4일</span><span>한국·일본 시차 없음</span></div><div class="flight"><span>가는 날 항공편 <b>10:10 ICN · 11:35 FUK</b></span><span>오는 날 항공편 <b>17:20 FUK · 18:50 ICN</b></span></div></div></section>
@@ -590,6 +681,56 @@ body {word-break:keep-all;overflow-wrap:anywhere}
 <div class="reading-main"><div id="reader" tabindex="-1"></div>
 <div class="story-grid" id="story-notes"><div data-note="museum"><article><span class="story-label">NAGASAKI · HISTORY</span><h3>나가사키의 기억을<br>마주하는 시간</h3><p>원폭 자료관·폭심지 공원·국립 추도평화기념관은 나가사키 시내에 모여 있습니다. 운젠 온천 근처의 도보 관광지는 아니며, 자료관에서 카이 운젠까지는 구글맵 확인 시 차량으로 약 1시간 15분입니다. 당일 도로 상황에 따라 달라집니다.</p><dl><dt>자료관</dt><dd>08:30–17:30 · 최종 입장 17:00</dd><dt>추천 관람</dt><dd>자료관 60분 · 폭심지는 여유 있을 때 선택</dd><dt>두 곳 거리</dt><dd>편도 약 270m · 왕복과 관람 약 25분</dd><dt>여행 기간</dt><dd>C구역 공사 중 · 나머지 구역 관람 가능</dd></dl><p class="story-caution">자료관 공식 FAQ의 기본 관람 시간은 1시간입니다. 영상과 설명을 꼼꼼히 보려면 더 여유가 필요해요. 자료관 관람 후 14:30에 바로 출발하거나, 폭심지 공원을 돌아보고 14:55까지 출발해요.</p><a href="https://nabmuseum.jp/genbaku/" target="_blank" rel="noopener">자료관 공식 안내</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=長崎原爆資料館&amp;destination=原爆落下中心地公園+長崎&amp;travelmode=walking" target="_blank" rel="noopener">폭심지 경로 보기</a> · <a href="https://nabmuseum.jp/oshirase/exhibition/" target="_blank" rel="noopener">공사 안내</a></article></div><div data-note="arita"><article><span class="story-label">SAGA · CERAMICS</span><h3>그릇을 고르는 즐거움,<br>아리타세라</h3><p>사가현 아리타의 도자기 전문점들이 모인 곳. 전통적인 그림 접시부터 일상에 쓰기 좋은 식기까지 한곳에서 비교하기 좋습니다. 주차 후 한 구역에서 쇼핑과 점심을 해결하는 구성입니다.</p><dl><dt>영업</dt><dd>10:00–17:00 · 점포별 차이 있음</dd><dt>추천 체류</dt><dd>점심 포함 약 1시간 35분</dd><dt>19일 기준</dt><dd><strong>14:15 출발 권장</strong> · 후쿠오카 호텔까지 약 1시간 40분</dd></dl><a href="https://www.arita.gr.jp/" target="_blank" rel="noopener">아리타세라 공식 안내</a></article></div></div>
 <nav class="reader-pager" aria-label="이야기 넘기기"></nav></div></div><details class="sources"><summary>확인한 공식 안내와 일정 기준</summary><p>예약 정보: 사용자가 제공한 항공·숙소·렌터카·식당 이미지 및 후속 메시지. 지역 역사·문화, 료칸·온천·사우나 안내, 카이 운젠 프로그램 및 천수대 출입 제한: 2026.12.07 공식 자료 확인. 체험 운영과 시설 이용은 현장 안내를 우선하며 예약 완료를 뜻하지 않습니다. 17일 점심 예약과 다이다이 경유 구간은 2026.12.07에 반영했습니다. 17일 센쇼와 19일 이노야의 저녁 예약, 지도와 이동거리는 2026.12.14에 업데이트했습니다. 18일 나가사키의 식사 후보, 글로버 가든, 두 주차장, 이동 경로와 카이 운젠 식사 안내는 2026.12.14에 확인했습니다. 그 외 관광과 주행 시간의 기본 확인일은 2026.12.04입니다. 차량 소요 시간은 확인 당시의 참고값이며 여행 당일 소요 시간을 보장하지 않습니다.</p><div><a href="https://hoshinoresorts.com/ja/hotels/kaiunzen/access/" target="_blank" rel="noopener">카이 운젠 교통·겨울 장비</a><a href="https://hoshinoresorts.com/ja/hotels/kaiunzen/dining/" target="_blank" rel="noopener">카이 운젠 식사</a><a href="https://www.arita.gr.jp/access/" target="_blank" rel="noopener">아리타세라</a><a href="https://www.nagasaki-chinatown.com/shop/595/" target="_blank" rel="noopener">가이라쿠엔</a><a href="https://glover-garden.jp/guide/" target="_blank" rel="noopener">글로버 가든</a><a href="https://www.city.nagasaki.lg.jp/page/4443.html" target="_blank" rel="noopener">시영 주차장</a><a href="https://car.orix.co.jp/shops/?shops_pk=678" target="_blank" rel="noopener">ORIX 하카타점</a><a href="https://nabmuseum.jp/genbaku/" target="_blank" rel="noopener">나가사키 원폭 자료관</a><a href="https://nabmuseum.jp/genbaku/faq/" target="_blank" rel="noopener">자료관 관람 시간 FAQ</a><a href="https://nabmuseum.jp/oshirase/exhibition/" target="_blank" rel="noopener">자료관 일부 공사</a><a href="https://www.at-nagasaki.jp/spot/124" target="_blank" rel="noopener">폭심지 공원</a><a href="https://www.peace-nagasaki.go.jp/opening-status" target="_blank" rel="noopener">국립 추도평화기념관</a><a href="https://yokanavi.com/spots/26928" target="_blank" rel="noopener">도초지</a><a href="https://yokanavi.com/spots/26906/" target="_blank" rel="noopener">구시다 신사</a><a href="https://yokanavi.com/features/274273" target="_blank" rel="noopener">구로다 가문 역사 산책</a><a href="https://yokanavi.com/spots/26898/" target="_blank" rel="noopener">후쿠오카 성터</a><a href="https://www.ohorikouen.jp/about/" target="_blank" rel="noopener">오호리 공원</a><a href="https://ohoriteien.jp/" target="_blank" rel="noopener">오호리 일본정원</a><a href="https://www.tablecheck.com/ja/shops/daidai/reserve" target="_blank" rel="noopener">미즈타키 다이다이 오호리 파크</a><a href="https://2955.jp/yoyaku/" target="_blank" rel="noopener">야키니쿠 센쇼</a><a href="https://www.tablecheck.com/ko/inoya-yuzushou" target="_blank" rel="noopener">이노야 시로가네</a><a href="https://www.visit-kyushu.com/en/destinations/" target="_blank" rel="noopener">규슈 관광기구 · 7개 현</a><a href="https://www.fukuoka-airport.jp/flight/transit/" target="_blank" rel="noopener">공항 무료 셔틀</a><a href="https://subway.city.fukuoka.lg.jp/appeal/" target="_blank" rel="noopener">지하철 공항선</a><a href="https://www.jorudan.co.jp/norikae/route/%E5%A4%A9%E7%A5%9E_%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF.html" target="_blank" rel="noopener">텐진–공항 철도 거리</a></div><p>지도는 각 장소의 Google 공식 삽입 지도를 표시합니다. 장소 선택 목록이나 일정의 ‘지도 보기’로 전환하고, 장소 이름을 누르면 해당 Google 상세 페이지가 열립니다. 지도는 인터넷 연결이 필요합니다. 한글 Pretendard와 영문·숫자 Satoshi 글꼴은 이 파일에 포함되어 있습니다. 고로칸 유적 전시관은 여행 기간 휴관 예정으로 일정에서 제외했습니다. 후쿠오카성 천수대도 2026년 12월 말까지 출입 제한 예정이므로 공개된 석벽·성문 구역을 중심으로 관람합니다. <a href="https://yokanavi.com/news/274144" target="_blank" rel="noopener">천수대 공식 출입 제한 안내</a></p><p class="font-credits">Typography: Satoshi — Copyright 2017–2021 Indian Type Foundry. All rights reserved. <a href="https://www.fontshare.com/licenses/itf-ffl" target="_blank" rel="noopener">ITF Free Font License</a> · Pretendard — Copyright © 2023 Kil Hyung-jin. SIL Open Font License 1.1.</p></details></div>
+<section data-screen="food" class="page-top food-guide" aria-labelledby="food-title" hidden>
+<div class="screen-title"><p class="eyebrow">NAGASAKI · FOOD GUIDE</p><h2 id="food-title">나가사키에서 뭐 먹을까요?</h2>
+</div>
+<nav class="booking-filter food-filter" aria-label="음식 종류"><button type="button" data-taste="all" aria-pressed="true">전체 <b>6</b></button><button type="button" data-taste="meal" aria-pressed="false">식사 <b>4</b></button><button type="button" data-taste="sweet" aria-pressed="false">디저트 <b>2</b></button></nav>
+<div class="food-grid">
+<article class="eatery" data-kind="meal">
+<details>
+<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21h40c-1 10-8 16-20 16S5 31 4 21ZM16 36l-1 4h18l-1-4M12 21c0-6 7-9 12-3 3-6 12-5 13 3M23 18v3M16 12l24-7M17 14l25-4M11 16l-2-2M28 16l-1-3"/><path d="M11 26q2 4 6 5"/></svg></span>
+<span class="dish-info"><span class="dish-meta">글로버 가든 근처 · 11:30부터</span><strong>나가사키 짬뽕</strong><span class="eatery-name">시카이로</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><p>나가사키 짬뽕을 처음 만든 집이에요. 중국인 유학생들이 한 그릇으로 든든하게 먹을 수 있도록 고기와 해산물, 채소를 함께 넣었대요. 한국 짬뽕보다 국물이 순해요.</p><p>일반 식당은 현장에서 자리를 안내해요. 글로버 가든과 가깝지만 대기가 길면 정원 구경이 빠듯해요.</p><p class="dish-address" lang="ja">四海樓<br>長崎市松が枝町4-5</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%9B%9B%E6%B5%B7%E6%A8%93%20%E9%95%B7%E5%B4%8E%E5%B8%82%E6%9D%BE%E3%81%8C%E6%9E%9D%E7%94%BA4-5" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://shikairou.com/information/info/" target="_blank" rel="noopener noreferrer">식당 안내 <span aria-hidden="true">↗</span></a></div></div>
+</details>
+</article>
+<article class="eatery" data-kind="meal">
+<details>
+<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 29Q7 17 20 18q4 10-12 15L4 29Zm13 2q4-12 17-10 3 9-12 14l-5-4Zm8 2 3 3q13 0 16-11l-10-1M10 21l2 3m2-5 2 3m8 1 1 3m3-4 1 2M4 35c8 8 33 7 40-1M18 12c-4-4 4-5 1-9m7 12c-4-5 4-7 1-11"/></svg></span>
+<span class="dish-info"><span class="dish-meta">하마마치 · 11:30부터</span><strong>짬뽕과 군만두</strong><span class="eatery-name">헤이와로</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><p>일행은 순한 짬뽕을, 매콤한 맛이 당기는 사람은 향신료를 넣은 탄탄면을 고를 수 있어요. 노릇하게 구운 만두도 한 접시 시켜서 나눠 먹기 좋아요.</p><p>메뉴판에서 ちゃんぽん은 짬뽕, 担々麺은 탄탄면이에요.</p><p class="dish-address" lang="ja">平和楼<br>長崎市万屋町4-3</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B9%B3%E5%92%8C%E6%A5%BC%20%E9%95%B7%E5%B4%8E%E5%B8%82%E4%B8%87%E5%B1%8B%E7%94%BA4-3" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.at-nagasaki.jp/gourmet/shop/5972/index.html" target="_blank" rel="noopener noreferrer">관광 안내 <span aria-hidden="true">↗</span></a></div></div>
+</details>
+</article>
+<article class="eatery" data-kind="meal">
+<details>
+<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M4 24q0-9 20-9t20 9-20 10T4 24Zm1 4q1 11 19 11t19-11M10 24c0-3 4-5 12-5l12 1q7 5-3 8l-11 2q-10 0-10-6Zm5 4 3-8m3 9 3-9m3 9 3-9m-1-5-2-6 5 4 4-6v6l6-1-4 5"/></svg></span>
+<span class="dish-info"><span class="dish-meta">하마마치 · 11:30부터</span><strong>두툼한 등심 돈가스</strong><span class="eatery-name">카츠시카 하마노마치점</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><p>나가사키현 미나미시마바라에서 키운 돼지고기를 써요. 고소한 지방과 살코기를 함께 맛보려면 두툼한 등심을, 기름기가 적은 부위를 좋아하면 안심을 골라보세요.</p><p>추천받은 곳은 하마마치 상점가에 있는 지점이에요. 등심은 ロース, 안심은 ヒレ로 적혀 있어요.</p><p class="dish-address" lang="ja">勝鹿 浜の町店<br>長崎市万屋町3-13 1F</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8B%9D%E9%B9%BF%20%E6%B5%9C%E3%81%AE%E7%94%BA%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E4%B8%87%E5%B1%8B%E7%94%BA3-13%201F" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.katsu-shika.com/tonkatsu" target="_blank" rel="noopener noreferrer">메뉴 보기 <span aria-hidden="true">↗</span></a></div></div>
+</details>
+</article>
+<article class="eatery" data-kind="meal">
+<details>
+<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M6 22h22l-2 17H9L6 22Zm0 0c0-9 22-9 22 0M14 15v-4h6v4m11 10h12q-1 10-8 11h-6m2-16q2-4 6-1 3-2 5 3M11 26l2 9M4 39h39"/></svg></span>
+<span class="dish-info"><span class="dish-meta">하마마치 · 11:00부터</span><strong>달걀찜과 찜초밥</strong><span class="eatery-name">욧소 본점</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><p>차완무시는 숟가락으로 떠먹는 부드러운 일본식 달걀찜이에요. 욧소는 식초로 간한 밥에 붕장어, 생선 고명과 달걀을 얹어 쪄낸 초밥을 곁들여요.</p><p>문을 열기 전부터 줄이 길었다는 후기가 있어요. 기다릴 시간을 먼저 물어보고 들어가요.</p><p class="dish-address" lang="ja">吉宗 本店<br>長崎市浜町8-9</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E5%90%89%E5%AE%97%20%E6%9C%AC%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E6%B5%9C%E7%94%BA8-9" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://yossou.co.jp/store/restaurant/" target="_blank" rel="noopener noreferrer">식당 안내 <span aria-hidden="true">↗</span></a></div></div>
+</details>
+</article>
+<article class="eatery" data-kind="sweet">
+<details>
+<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M7 23h34l-3 15H10L7 23Zm-1-4h36v4H6zM9 19C4 5 44 5 39 19M14 27l1 7m5-7v7m7-7v7m7-7-1 7M5 39h38M18 14h1m5-1h1m5 2h1"/></svg></span>
+<span class="dish-info"><span class="dish-meta">안경다리 근처 · 카페 11:30부터</span><strong>갓 구운 수플레</strong><span class="eatery-name">마망 가토</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><p>주문을 받고 굽기 시작해서 약 30분 걸려요. 오븐에서 막 나왔을 때 높이 부풀어 오른 수플레를 따뜻할 때 한 숟갈 떠보세요.</p><p>잠깐 나갔다 와도 되는지 가게에 물어보고 안경다리까지 걸어볼까요? 물에 비친 두 아치가 동그란 안경처럼 보여요.</p><p class="dish-address" lang="ja">ママン・ガトー<br>長崎市古川町8-7</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E3%83%9E%E3%83%9E%E3%83%B3%E3%83%BB%E3%82%AC%E3%83%88%E3%83%BC%20%E9%95%B7%E5%B4%8E%E5%B8%82%E5%8F%A4%E5%B7%9D%E7%94%BA8-7" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9C%BC%E9%8F%A1%E6%A9%8B%20%E9%95%B7%E5%B4%8E%E5%B8%82%20%E9%AD%9A%E3%81%AE%E7%94%BA" target="_blank" rel="noopener noreferrer">안경다리 지도 <span aria-hidden="true">↗</span></a><a href="https://www.maman-gateau.com/about-mamangateau" target="_blank" rel="noopener noreferrer">카페 안내 <span aria-hidden="true">↗</span></a></div></div>
+</details>
+</article>
+<article class="eatery" data-kind="sweet">
+<details>
+<summary><span class="dish-art"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17 31 8l12 7-26 10L5 17Zm0 0v16l12 8 26-10V15M17 25v16M5 21l12 8 26-10M5 30l12 8 26-10M11 15l12 8m-5-10 12 7m-5-10 12 7"/><circle cx="11" cy="28" r=".8"/><circle cx="25" cy="31" r=".8"/><circle cx="33" cy="28" r=".8"/></svg></span>
+<span class="dish-info"><span class="dish-meta">후나다이쿠마치 · 09:30부터</span><strong>선물용 카스텔라</strong><span class="eatery-name">후쿠사야 나가사키 본점</span></span><span class="dish-expand" aria-hidden="true"></span></summary>
+<div class="dish-body"><p>촉촉한 카스텔라 밑바닥에 굵은 설탕인 자라메가 남아 있어요. 부드러운 빵과 사각사각 씹히는 설탕을 한입에 맛볼 수 있도록 아래쪽까지 같이 떼어 드세요.</p><p>본점에 갈 시간이 부족하면 글로버 가든 쪽 마쓰가에점에서도 살 수 있어요.</p><p class="dish-address" lang="ja">福砂屋 長崎本店<br>長崎市船大工町3-1</p><div class="dish-links"><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E7%A0%82%E5%B1%8B%20%E9%95%B7%E5%B4%8E%E6%9C%AC%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E8%88%B9%E5%A4%A7%E5%B7%A5%E7%94%BA3-1" target="_blank" rel="noopener noreferrer">구글 지도 <span aria-hidden="true">↗</span></a><a href="https://www.google.com/maps/search/?api=1&amp;query=%E7%A6%8F%E7%A0%82%E5%B1%8B%20%E6%9D%BE%E3%81%8C%E6%9E%9D%E5%BA%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E6%9D%BE%E3%81%8C%E6%9E%9D%E7%94%BA2-43" target="_blank" rel="noopener noreferrer">마쓰가에점 지도 <span aria-hidden="true">↗</span></a><a href="https://www.fukusaya.co.jp/store/kyushu.html" target="_blank" rel="noopener noreferrer">지점 안내 <span aria-hidden="true">↗</span></a></div></div>
+</details>
+</article>
+</div>
+<aside class="food-tip"><h3>신치 차이나타운에서 나눠 먹기</h3><p>짬뽕에 교자와 마파두부를 한 접시씩 곁들여도 좋아요. 12시 10분에 글로버 가든으로 출발하니, 11시 반에 여는 곳은 대기 시간을 먼저 확인해요.</p><a href="https://www.google.com/maps/search/?api=1&amp;query=%E9%95%B7%E5%B4%8E%E6%96%B0%E5%9C%B0%E4%B8%AD%E8%8F%AF%E8%A1%97%20%E9%95%B7%E5%B4%8E%E5%B8%82%E6%96%B0%E5%9C%B0%E7%94%BA" target="_blank" rel="noopener noreferrer">차이나타운 지도 <span aria-hidden="true">↗</span></a></aside>
+<p class="secondary">시간은 평소 점심 영업이나 판매를 시작하는 시각이에요. 가게를 눌러 지도와 영업 안내를 확인하세요.</p></section>
 <div data-screen="bookings" class="bookings page-top" hidden>
 <div class="screen-title"><p class="eyebrow">RESERVATION NOTES</p><h2>예약 정보 모아보기</h2></div>
 <nav class="booking-filter" aria-label="예약 종류"><button data-cat="entry">입국 신고</button><button data-cat="travel">항공·렌터카</button><button data-cat="hotels">숙소</button><button data-cat="food">식당</button></nav>
@@ -1733,12 +1874,27 @@ function setBooking(cat){
  $$('[data-booking]').forEach(b=>b.hidden=b.dataset.booking!==cat);
  $$('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cat===cat)));
 }
-$$('[data-cat]').forEach(b=>b.onclick=()=>{setBooking(b.dataset.cat); window.scrollTo({top:0,behavior:'instant'});});
+function setTaste(kind){
+ $$('[data-taste]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.taste===kind)));
+ $$('[data-kind]').forEach(card=>card.hidden=kind!=='all'&&card.dataset.kind!==kind);
+ $('.food-tip').hidden=kind==='sweet';
+}
+// If a sticky toolbar is pinned, put the new content directly under it.
+// Leave the page still when switching categories near the top.
+$$('.booking-filter button').forEach(button=>button.addEventListener('click',()=>{
+ if(button.getAttribute('aria-pressed')==='true')return;
+ const bar=button.closest('.booking-filter'),heading=bar.previousElementSibling;
+ const gap=heading.getBoundingClientRect().bottom+parseFloat(getComputedStyle(heading).marginBottom)-parseFloat(getComputedStyle(bar).top);
+ const start=scrollY+gap;
+ if(button.dataset.cat)setBooking(button.dataset.cat);
+ else setTaste(button.dataset.taste);
+ if(gap<0)window.scrollTo({top:Math.max(0,start),behavior:'instant'});
+}));
 
-const screenScroll={home:0,stories:0,bookings:0};
+const screenScroll={home:0,stories:0,food:0,bookings:0};
 function navigate(hash,restore=true){
  const key=hash.replace(/^#/,'');
- const page=['stories','stay-culture','region-title'].includes(key)?'stories':key==='bookings'?'bookings':'home';
+ const page=['stories','stay-culture','region-title'].includes(key)?'stories':['bookings','food'].includes(key)?key:'home';
  if(restore)screenScroll[state.screen]=scrollY;
  const changed=state.screen!==page;
  state.screen=page;
