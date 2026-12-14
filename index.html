@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f4f1">
-  <meta name="description" content="2026년 12월 17–20일, 후쿠오카와 운젠 가족 여행. 17일 성터·오호리, 18일 나가사키, 19일 아리타, 20일 하카타 산책·쇼핑 일정.">
+  <meta name="description" content="2026년 12월 17–20일, 후쿠오카와 운젠 가족 여행. 17일 성터·오호리, 18일 나가사키 짬뽕·글로버 가든·원폭 자료관·운젠, 19일 아리타, 20일 하카타 산책·쇼핑 일정.">
   <title>우리가족의 겨울 큐슈 여행</title>
   <style id="trip-fonts">
 /* Original, unmodified font files. Licenses: see assets/fonts/FONT-LICENSES.txt. */
@@ -198,7 +198,7 @@ h3 { font-size: 21px; line-height: 1.45; font-weight: 700; letter-spacing: -.03e
 .story-grid dd strong { color: var(--ink); }
 .story-caution { padding: 14px; border-left: 3px solid var(--ink); border-radius: 0 8px 8px 0; background: var(--soft); }
 .story-grid a { font-size: 14px; font-weight: 650; }
-#bookings, #map-shell, #explore { scroll-margin-top: 24px; }
+#map-shell, #explore, #checklist, #reader, .days { scroll-margin-top: 94px; }
 .arrival-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px; margin-bottom: 24px; }
 .arrival-heading { display: flex; align-items: flex-start; justify-content: space-between; gap: 20px; margin-bottom: 24px; }
 .arrival-heading .eyebrow { margin-bottom: 8px; }
@@ -370,46 +370,255 @@ footer span { color: var(--muted); font-weight: 400; letter-spacing: 0; font-siz
   a { text-decoration: none; }
 }
 
+/* Main views and in-page controls */
+:root { --bar:76px; }
+[hidden] {display:none!important}
+body {word-break:keep-all;overflow-wrap:anywhere}
+.site-header{position:sticky;top:0;background:var(--paper);z-index:20;border-bottom:1px solid var(--line)}
+.site-header .topbar{height:var(--bar);padding-top:0;padding-bottom:0;gap:12px;border:0}
+.primary,.booking-filter{display:flex;align-items:center;gap:5px}
+.primary a,.booking-filter button{border:0;background:transparent;border-radius:100px;padding:10px 22px;font-size:16px;font-weight:650;line-height:1.5;text-decoration:none;white-space:nowrap;color:var(--muted)}
+.primary a:hover,.booking-filter button:hover{background:var(--soft);color:var(--ink)}
+.primary a[aria-current],.booking-filter [aria-pressed=true]{color:var(--ink);background:var(--accent)}
+.check-link{font-size:15px;font-weight:650;text-decoration:none;border-bottom:1px solid currentColor}
+.year{font-weight:550;letter-spacing:.04em}
+.page-top{padding-top:40px;min-height:68vh}
+.screen-title{margin-bottom:28px}
+.screen-title h2{font-size:clamp(30px,3.5vw,45px);letter-spacing:-.05em}
+.schedule-heading,.day-tools{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#condense{border:0;border-bottom:1px solid #999;background:none;font-size:14px;font-weight:650;padding:3px 0}
+.day-controls{display:flex;gap:6px;position:sticky;top:var(--bar);padding:8px 0;background:var(--paper);z-index:5}
+.days{flex:1;margin:0;min-width:0}
+.day-controls button{min-height:48px}
+.distance-help{margin:4px 0 12px}
+.map-column{top:calc(var(--bar) + 12px);max-height:calc(100dvh - var(--bar) - 24px);overflow-y:auto;border-radius:var(--radius);scrollbar-width:thin}
+#place-picker{max-height:none}
+#mobile-map,#return-event{display:none}
+.day-tools .day-no{letter-spacing:.02em}
+.brief .event p,.brief .event details,.brief .event .travel-distance,.brief .day-foot{display:none}
+.brief .event{padding:12px 0}
+.brief .event .event-content{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;justify-content:space-between}
+.brief .event h4,.brief .event .inline-map{margin:0}
+.park-choice{padding:20px 0;border-bottom:1px solid var(--line)}
+.park-choice strong{font-size:17px}
+.park-choice p{margin:4px 0 12px;color:var(--muted);font-size:15px}
+.park-choice>div{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.park-choice button{border:1px solid var(--line);border-radius:10px;text-align:left;background:var(--surface);padding:12px;font-weight:700;line-height:1.5}
+.park-choice button[aria-pressed=true]{color:var(--accent);border-color:var(--ink);background:var(--ink)}
+.park-choice button[aria-pressed=true] small{color:white}
+.park-choice button small{display:block;margin-top:4px;font-weight:500;color:var(--muted);font-size:14px}
+.booking-filter{padding:6px;background:var(--soft);width:fit-content;border-radius:40px;margin:0 0 24px}
+.booking-grid h3 button{font-weight:inherit;letter-spacing:inherit;background:none;padding:0;border:none;border-bottom:1px solid var(--line);text-align:left}
+.booking-grid p{margin:8px 0}
+.reading-layout{display:grid;grid-template-columns:minmax(265px,30%) minmax(0,1fr);gap:clamp(24px,4vw,68px);align-items:start}
+.contents{position:sticky;top:calc(var(--bar) + 14px);max-height:calc(100dvh - var(--bar) - 36px);overflow:auto;scrollbar-width:thin}
+.contents h3{font-size:20px;margin:0 0 4px}
+.contents>p{color:var(--muted);font-size:15px;margin:0 0 18px}
+.contents details{border-top:1px solid var(--line);padding:7px 0}
+.contents summary{display:flex;gap:10px;align-items:baseline;cursor:pointer;list-style:none;font-weight:700;letter-spacing:-.02em;padding:8px 4px}
+.contents summary::-webkit-details-marker{display:none}
+.contents summary span{font-size:14px;min-width:46px;font-weight:650}
+.contents summary:after{content:'+';margin-left:auto}
+.contents [open] summary:after{content:'−'}
+.contents button{display:flex;align-items:center;gap:13px;text-align:left;width:100%;padding:8px 12px;border-radius:8px;border:0;background:none}
+.contents button:hover{background:var(--soft)}
+.contents button[aria-current]{background:var(--accent);font-weight:700}
+.contents small{font-size:13px;font-weight:700}
+.mobile-index{display:none}
+#reader{background:white;border:1px solid var(--line);padding:clamp(22px,3.2vw,46px);border-radius:var(--radius);outline:0}
+.reader-meta{display:flex;gap:15px;align-items:baseline;justify-content:space-between;font-size:15px;font-weight:650}
+.reader-meta b{white-space:nowrap;font-size:14px}
+#reader h3{font-size:clamp(28px,3vw,42px);margin:22px 0 16px;letter-spacing:-.05em;line-height:1.3}
+#reader h3 span{display:block;font-size:.65em;margin-top:6px;letter-spacing:-.035em}
+#reader .history-content{padding:0}
+#reader .history-content p{font-size:17px;line-height:1.9}
+#reader section+section{margin-top:26px}
+#reader h4{margin:0 0 6px;font-size:20px;letter-spacing:-.03em}
+#reader .guide-say{padding:20px;margin:18px 0 30px;border:none;border-radius:12px}
+#story-notes{margin-top:18px;display:block}
+.reader-pager{display:flex;gap:12px;margin:16px 0 34px}
+.reader-pager>*{text-decoration:none;flex:1;border-radius:12px;background:var(--soft);border:0;padding:14px 20px;text-align:left}
+.reader-pager span{display:block;font-size:14px}
+.reader-pager>*:last-child{background:var(--ink);color:var(--accent);text-align:right}
+.reader-pager>*:last-child span{color:#fff}
+.sources{border-top:1px solid var(--line)}
+@media(max-width:850px){
+ :root{--bar:64px}
+ .map-column{display:none;max-height:none;overflow:visible}
+ .explore{display:block}
+ .explore.show-map .map-column{display:block;padding-top:8px}
+ .explore.show-map .distance-help,.explore.show-map #schedule{display:none}
+ .show-map .schedule-column{display:contents}
+ #mobile-map{display:block;border:1px solid var(--ink);background:white;border-radius:10px;font-size:15px;font-weight:650;padding:0 13px}
+ #mobile-map[aria-pressed=true]{background:var(--accent)}
+ #return-event{display:block;background:none;padding:14px 18px;border:0;border-bottom:1px solid var(--line);width:100%;text-align:left;font-weight:650}
+ .reading-layout{display:block}
+ .contents{z-index:4;top:var(--bar);background:var(--paper);padding:9px 0 12px;margin-bottom:3px;overflow:visible}
+ .contents>p,.contents h3,#book-index{display:none}
+ .mobile-index{display:flex;align-items:center;font-size:14px;white-space:nowrap;gap:12px;font-weight:650}
+ #story-select{width:100%;min-width:0;border-radius:9px;font:inherit;font-size:16px;padding:11px;border:1px solid var(--line);background:white;color:var(--ink)}
+ #reader{scroll-margin-top:calc(var(--bar) + 76px)}
+ .primary a{padding:10px 18px}
+ .day-controls .days button{font-size:20px}
+ .route-select .section-heading{flex-direction:row;align-items:end;flex-wrap:wrap}
+ .section-heading .check-link{font-size:14px}
+ .route-summary button{min-height:112px}
+ .day-tools #condense{font-size:14px}
+ .booking-filter{width:100%;gap:0}
+ .booking-filter button{flex:auto;font-size:15px;padding:10px 6px}
+ .reader-pager>*{padding:12px}
+}
+@media(max-width:650px){
+ .site-header .topbar{padding-left:16px;padding-right:12px}
+ .brand{gap:7px;font-size:12px;letter-spacing:.035em}
+ .brand-icon{width:32px;height:32px}
+ .wordmark>span{display:none}
+ .primary{gap:1px}
+ .primary a{font-size:15px;padding:10px 12px}
+ .page-top{padding-top:26px}
+ .screen-title{margin-bottom:14px}
+ .screen-title h2{font-size:28px}
+ .hero{padding:26px 0 8px}
+ .hero h1{font-size:33px;line-height:1.2}
+ .hero h1 br{display:none}
+ .hero h1 em::before{content:' '}
+ .hero .intro{display:none}
+ .hero .eyebrow{font-size:10px;letter-spacing:.12em}
+ .tripcard{margin:17px 0 0;padding:16px 18px;display:grid;grid-template-columns:auto 1fr;column-gap:12px}
+ .smallcap{font-size:12px;letter-spacing:.06em}
+ .tripdates{grid-row:1/3;grid-column:2;font-size:36px;justify-self:end;align-self:center}
+ .tripdates span{font-size:13px;margin-left:4px}
+ .tripdates i{font-size:19px;margin:0 5px}
+ .tripstats{display:block;font-size:12px;margin:1px 0 0}
+ .tripstats span+span{display:none}
+ .tripstats span:first-child:after{content:' · 시차 없음'}
+ .flight{grid-column:1/-1;gap:4px;padding-top:10px;margin-top:10px}
+ .route-select{margin:20px 0 28px}
+ .section-heading,.schedule-heading{margin-bottom:12px}
+ .section-heading .eyebrow,.schedule-heading .eyebrow{margin-bottom:4px}
+ .route-summary button{padding:12px;min-height:0}
+ .route-summary b{font-size:15px;margin:5px 0 3px}
+ .route-summary small{font-size:13px}
+ .day-controls .days span{margin-left:3px;font-size:13px}
+ .day-controls .days{gap:5px}
+ .day-controls .days button{padding:4px 2px}
+ .schedule-heading .quiet{padding:8px 12px;font-size:13px}
+ #reader{padding:20px 17px}
+ #reader .history-content p{font-size:16px;line-height:1.8}
+ #reader .guide-say{padding:14px}
+ #reader h4{font-size:18px}
+ .reader-meta{font-size:14px}
+ .park-choice button{font-size:15px;padding:10px}
+ .park-choice button small{font-size:13px}
+ #place-picker{max-height:192px}
+ .timeline{padding-left:14px;padding-right:14px}
+ .event{gap:8px;grid-template-columns:61px minmax(0,1fr)}
+ .event .time{font-size:14px}
+}
+@media(max-width:380px){
+ .primary a{font-size:14px;padding:10px 10px}
+ .wordmark{display:none}
+ .hero h1{font-size:27px}
+ .flight,.flight b{font-size:12px}
+ .day-controls .days button{font-size:18px}
+ .schedule-heading h2,h2{font-size:22px}
+ .booking-filter button{font-size:13px}
+ .tripdates{font-size:30px}
+ .tripcard{padding:14px}
+}
+@media print{
+ .site-header,[data-screen="stories"],.day-controls,.booking-filter,.check-link,#condense,.reader-pager,.park-choice,#return-event,#print{display:none!important}
+ [data-screen="home"],[data-screen="bookings"],[data-booking][hidden],.show-map #schedule,.brief .event p,.brief .day-foot,.brief .event .travel-distance{display:block!important}
+ .booking-grid[data-booking]{display:grid!important}
+ .brief .event .event-content{display:block}
+ .page-top{min-height:0}
+}
+
+.route-summary small .split{font-size:inherit;font-weight:inherit}
+.route-summary .split+wbr{display:inline}
+.booking-filter{position:sticky;top:calc(var(--bar) + 6px);z-index:3;box-shadow:0 0 0 6px var(--paper)}
+#reader h3,.day-heading p,.route-summary b{ text-wrap:balance }
+@media(max-width:650px){
+ .route-summary small .split{display:block;height:0;overflow:hidden}
+ .route-summary small{line-height:1.6}
+ .route-summary button{display:flex;flex-direction:column;align-items:flex-start}
+ .route-summary b{flex:1}
+ .map-help{display:none}
+ #place-picker{max-height:none;gap:6px;padding:0 13px 12px}
+ .place-chip{font-size:13px;min-height:36px;padding:6px 9px}
+ .map-header{padding:14px 16px 12px}
+ .map-header h2{font-size:20px}
+ .map-header .eyebrow{margin-bottom:3px}
+ #return-event{padding:10px 16px;font-size:14px}
+ .distance-row{display:grid;grid-template-columns:auto 1fr;gap:2px 10px}
+ .distance-row span{grid-column:1/-1}
+ .distance-row a{justify-self:end}
+ .distance-row+.distance-row{padding-top:7px;border-top:1px solid var(--line)}
+ .day-heading p{font-size:14px}
+}
+@media print{.booking-filter{display:none!important}.route-summary{display:none}}
+
+
+@media screen and (max-width:850px){ .show-map #return-event{display:block} .show-map .map-header{padding-top:16px} }
+
 </style>
 </head>
 <body>
-<header class="topbar"><a href="#" class="brand"><span class="brand-icon">旅</span> OUR KYUSHU DAYS</a><div><a class="booking-shortcut" href="#bookings">예약·입국 정보</a><span class="topdate">2026.12.17 — 12.20</span><button id="print" class="quiet" title="선택한 날짜의 일정과 예약 정보를 인쇄합니다">일정 인쇄 / PDF</button></div></header>
+<header class="site-header"><div class="topbar">
+<a class="brand" href="#home" aria-label="우리가족의 겨울 큐슈 여행 홈"><span class="brand-icon">旅</span><span class="wordmark"><span>OUR </span>KYUSHU<span> DAYS</span></span></a>
+<nav class="primary" aria-label="주 메뉴"><a href="#home" aria-current="page">일정</a><a href="#stories">이야기</a><a href="#bookings">예약 정보</a></nav>
+</div></header>
 <main>
- <section class="hero"><div><p class="eyebrow">FUKUOKA · NAGASAKI · UNZEN · ARITA</p><h1>우리가족의<br><em>겨울 큐슈 여행</em></h1><p class="intro">오래된 도시의 이야기를 듣고, 온천에서 쉬고,<br>마음에 드는 그릇 하나를 만나는 가족 여행.</p></div><div class="tripcard"><span class="smallcap">DECEMBER</span><div class="tripdates">17<span>목</span><i>—</i>20<span>일</span></div><div class="tripstats"><span>3박 4일</span><span>한국·일본 시차 없음</span></div><div class="flight"><span>가는 날 항공편 <b>10:10 ICN · 11:35 FUK</b></span><span>오는 날 항공편 <b>17:20 FUK · 18:50 ICN</b></span></div></div></section>
+<div data-screen="home"><section class="hero"><div><p class="eyebrow">FUKUOKA · NAGASAKI · UNZEN · ARITA</p><h1>우리가족의<br><em>겨울 큐슈 여행</em></h1><p class="intro">오래된 도시의 이야기를 듣고, 온천에서 쉬고,<br>마음에 드는 그릇 하나를 만나는 가족 여행.</p></div><div class="tripcard"><span class="smallcap">DECEMBER <span class="year">2026</span></span><div class="tripdates">17<span>목</span><i>—</i>20<span>일</span></div><div class="tripstats"><span>3박 4일</span><span>한국·일본 시차 없음</span></div><div class="flight"><span>가는 날 항공편 <b>10:10 ICN · 11:35 FUK</b></span><span>오는 날 항공편 <b>17:20 FUK · 18:50 ICN</b></span></div></div></section>
  
- <section class="route-select" aria-labelledby="choose-title"><div class="section-heading"><div><p class="eyebrow">OUR FOUR DAYS</p><h2 id="choose-title">이번 여행의 주요 일정이에요</h2></div><span class="secondary">날짜를 누르면 해당 일정과 장소 목록이 바뀝니다.</span></div><div class="route-summary"><button data-jump-day="17"><span>12.17 목</span><b>후쿠오카 성터 · 오호리</b><small>14:00 미즈타키 · 19:00 야키니쿠</small></button><button data-jump-day="18"><span>12.18 금</span><b>나가사키 · 운젠</b><small>원폭 자료관 · 카이 운젠 석식</small></button><button data-jump-day="19"><span>12.19 토</span><b>아리타 · 후쿠오카</b><small>도자기 쇼핑 · 20:00 이노야</small></button><button data-jump-day="20"><span>12.20 일</span><b>하카타 역사 · 시내 쇼핑</b><small>도초지 · 구시다 신사 · 귀국</small></button></div></section>
- <section class="region-context" aria-labelledby="region-title"><div class="section-heading"><div><p class="eyebrow">BEFORE WE GO</p><h2 id="region-title">알고 가면 더 재미있는 이야기</h2></div><span class="secondary">지역의 역사·문화와 가족에게 들려줄 이야기를 펼쳐보세요.</span></div><p class="culture-intro">어려운 역사 용어는 쉽게 풀고, 현장에서 눈여겨볼 장면까지 함께 정리했어요. 토글 안의 노란 상자에는 가족에게 짧게 설명할 말을 담았습니다.</p><div id="region-guides" class="region-grid"></div></section>
- <section id="explore" class="explore"><div class="schedule-column"><div class="schedule-heading"><div><p class="eyebrow">DAY BY DAY</p><h2>오늘은 어디에 갈까요?</h2></div></div><nav class="days" role="tablist" aria-label="날짜별 여행 일정"><button type="button" id="day-tab-17" role="tab" aria-controls="schedule" data-day="17">17<span>목</span></button><button type="button" id="day-tab-18" role="tab" aria-controls="schedule" data-day="18">18<span>금</span></button><button type="button" id="day-tab-19" role="tab" aria-controls="schedule" data-day="19">19<span>토</span></button><button type="button" id="day-tab-20" role="tab" aria-controls="schedule" data-day="20">20<span>일</span></button></nav><details class="distance-help"><summary>이동거리 표시 기준</summary><p>시내 구간은 Google 지도의 보행 경로, 공항 도착일·도시 간 구간은 도로 경로를 기준으로 표시했어요. 실제 이동 수단을 지정하는 뜻은 아니며 선택한 길·출입구에 따라 달라집니다. 텐진–공항은 철도 영업거리입니다.</p><p>거리에는 관광지 안의 산책, 매장 구경, 주유소 경유는 포함하지 않았어요. 미정인 점심 식당은 자료관을 기준점으로 잡았습니다. 무료 공항 셔틀은 확인한 공식 안내에 거리가 없어 약 10분으로 표시했어요. 기본 경로는 2026.12.04, 다이다이 경유 구간은 12.07, 두 저녁 식당과 렌터카 반납점의 왕복 구간은 12.14에 확인했어요.</p></details><div id="schedule" role="tabpanel" aria-labelledby="day-tab-17" tabindex="0" aria-live="polite"></div></div><div class="map-column"><div class="map-shell" id="map-shell"><div class="map-header"><div><p class="eyebrow" id="map-day-label">12월 17일 방문 장소</p><h2 id="map-title" tabindex="-1">후쿠오카 성터</h2></div><span class="live-label">Google 지도</span></div><p class="map-help">장소를 선택하면 실제 지도가 표시됩니다. 일정의 장소 이름을 누르면 Google 상세 페이지가 열려요.</p><div id="place-picker" role="group" aria-label="지도에서 볼 장소 선택"></div><iframe id="google-map" class="google-map-frame" title="후쿠오카 성터 Google 지도" src="about:blank" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="google-map-note">확대·축소하며 주변을 확인하세요. <a id="map-open" target="_blank" rel="noopener">Google 지도 크게 열기</a></div><div id="place-detail" aria-live="polite"></div><noscript><p class="map-help">장소 선택 기능에는 JavaScript가 필요합니다. <a href="https://www.google.com/maps?cid=15937891717272647870" target="_blank" rel="noopener">첫날 숙소의 Google 지도 열기</a></p></noscript></div></div></section>
- <section class="extra"><div class="section-heading"><div><p class="eyebrow">A LITTLE MORE CONTEXT</p><h2>들를 곳을 조금 더 알아보기</h2></div></div><div class="story-grid"><article><span class="story-label">SAGA · CERAMICS</span><h3>그릇을 고르는 즐거움,<br>아리타세라</h3><p>사가현 아리타의 도자기 전문점들이 모인 곳. 전통적인 그림 접시부터 일상에 쓰기 좋은 식기까지 한곳에서 비교하기 좋습니다. 주차 후 한 구역에서 쇼핑과 점심을 해결하는 구성입니다.</p><dl><dt>영업</dt><dd>10:00–17:00 · 점포별 차이 있음</dd><dt>추천 체류</dt><dd>점심 포함 약 1시간 35분</dd><dt>19일 기준</dt><dd><strong>14:15 출발 권장</strong> · 후쿠오카 호텔까지 약 1시간 40분</dd></dl><a href="https://www.arita.gr.jp/" target="_blank" rel="noopener">아리타세라 공식 안내</a><div id="arita-guide"></div></article><article><span class="story-label">NAGASAKI · HISTORY</span><h3>나가사키의 기억을<br>마주하는 시간</h3><p>원폭 자료관·폭심지 공원·국립 추도평화기념관은 나가사키 시내에 모여 있습니다. 운젠 온천 근처의 도보 관광지는 아니며, 자료관에서 카이 운젠까지는 구글맵 확인 시 차량으로 약 1시간 15분입니다. 당일 도로 상황에 따라 달라집니다.</p><dl><dt>자료관</dt><dd>08:30–17:30 · 최종 입장 17:00</dd><dt>추천 관람</dt><dd>자료관 60분 · 폭심지는 여유 있을 때 선택</dd><dt>두 곳 거리</dt><dd>약 400m · 약 6분 / 왕복·관람 25–30분</dd><dt>여행 기간</dt><dd>C구역 공사 중 · 나머지 구역 관람 가능</dd></dl><p class="story-caution">자료관 공식 FAQ의 기본 관람 시간은 1시간입니다. 영상과 설명을 꼼꼼히 보려면 더 여유가 필요해요. 18일은 15:00 운젠 출발을 우선하고, 폭심지는 이 시각을 지킬 수 있을 때만 들릅니다.</p><a href="https://nabmuseum.jp/genbaku/" target="_blank" rel="noopener">자료관 공식 안내</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=長崎原爆資料館&amp;destination=原爆落下中心地公園+長崎&amp;travelmode=walking" target="_blank" rel="noopener">폭심지 경로 보기</a> · <a href="https://nabmuseum.jp/oshirase/exhibition/" target="_blank" rel="noopener">공사 안내</a><div id="museum-guide"></div></article></div></section>
- <section class="stay-culture" id="stay-culture" aria-labelledby="stay-culture-title"><div class="section-heading"><div><p class="eyebrow">OUR NIGHT IN UNZEN</p><h2 id="stay-culture-title">료칸에서 더 편하게 쉬기</h2></div><span class="secondary">숙소 이야기 · 지역 체험 · 처음 가는 온천 예절</span></div><p class="culture-intro">호시노와 카이가 어떤 곳인지 알고, 나가사키의 문화가 담긴 객실과 식사를 즐겨보세요. 처음 이용하는 료칸·온천·사우나의 순서와 예절도 따로 펼쳐볼 수 있어요.</p><div id="stay-guides" class="region-grid"></div></section>
- <section class="bookings" id="bookings"><div class="section-heading"><div><p class="eyebrow">RESERVATION NOTES</p><h2>예약 정보 모아보기</h2></div><span class="secondary">예약번호·확인키는 표시하지 않았어요.</span></div><article class="arrival-card"><div class="arrival-heading"><div><p class="eyebrow">FIRST NIGHT · 12.17–18</p><h3>입국 정보 입력용 · 첫날 숙소</h3><p>바운시 바이 리가 후쿠오카 하카타<br><span>우편번호 812-0038 · 전화 092-292-1411</span></p></div><button type="button" class="quiet" data-stay-map="bouncee">숙소 지도 보기</button></div><div class="copy-grid"><div class="copy-field wide"><label for="arrival-hotel">호텔명 · Hotel name</label><div><input id="arrival-hotel" readonly value="BOUNCEE by RIHGA Fukuoka Hakata"><button type="button" data-copy-target="arrival-hotel" aria-label="호텔명 · Hotel name 복사">복사</button></div></div><div class="copy-field "><label for="arrival-postcode">우편번호 · 숫자만</label><div><input id="arrival-postcode" readonly value="8120038"><button type="button" data-copy-target="arrival-postcode" aria-label="우편번호 · 숫자만 복사">복사</button></div></div><div class="copy-field "><label for="arrival-phone">일본 내 전화번호 · 숫자만</label><div><input id="arrival-phone" readonly value="0922921411"><button type="button" data-copy-target="arrival-phone" aria-label="일본 내 전화번호 · 숫자만 복사">복사</button></div></div><div class="copy-field "><label for="arrival-prefecture">도도부현 · Prefecture</label><div><input id="arrival-prefecture" readonly value="FUKUOKA KEN"><button type="button" data-copy-target="arrival-prefecture" aria-label="도도부현 · Prefecture 복사">복사</button></div></div><div class="copy-field "><label for="arrival-city">시·구 · City</label><div><input id="arrival-city" readonly value="FUKUOKA SHI HAKATA KU"><button type="button" data-copy-target="arrival-city" aria-label="시·구 · City 복사">복사</button></div></div><div class="copy-field "><label for="arrival-street">상세 주소 · Street address</label><div><input id="arrival-street" readonly value="5-1 GIONMACHI"><button type="button" data-copy-target="arrival-street" aria-label="상세 주소 · Street address 복사">복사</button></div></div><div class="copy-field "><label for="arrival-international">국제전화 표기</label><div><input id="arrival-international" readonly value="+81 92-292-1411"><button type="button" data-copy-target="arrival-international" aria-label="국제전화 표기 복사">복사</button></div></div><div class="copy-field wide"><label for="arrival-english">전체 영문 주소</label><div><input id="arrival-english" readonly value="5-1 Gion-machi, Hakata-ku, Fukuoka-shi, Fukuoka 812-0038, Japan"><button type="button" data-copy-target="arrival-english" aria-label="전체 영문 주소 복사">복사</button></div></div><div class="copy-field wide"><label for="arrival-japanese">일본어 주소 · 현지 확인용</label><div><input id="arrival-japanese" readonly value="〒812-0038 福岡県福岡市博多区祇園町5-1"><button type="button" data-copy-target="arrival-japanese" aria-label="일본어 주소 · 현지 확인용 복사">복사</button></div></div></div><details class="copy-all"><summary>숙소 정보 한 번에 복사하기</summary><textarea id="arrival-all" readonly rows="8" aria-label="첫날 숙소 전체 정보">Hotel: BOUNCEE by RIHGA Fukuoka Hakata
+ <section class="route-select" aria-labelledby="choose-title"><div class="section-heading"><div><p class="eyebrow">OUR FOUR DAYS</p><h2 id="choose-title">이번 여행의 주요 일정이에요</h2></div><a href="#checklist" class="check-link">출발 전 체크리스트 ↓</a></div><div class="route-summary"><button data-jump-day="17"><span>12.17 목</span><b>후쿠오카 성터 · 오호리</b><small>14:00 미즈타키<span class="split"> · </span><wbr>19:00&nbsp;야키니쿠</small></button><button data-jump-day="18"><span>12.18 금</span><b>나가사키 · 운젠</b><small>짬뽕 · 글로버 가든<span class="split"> · </span><wbr>원폭 자료관</small></button><button data-jump-day="19"><span>12.19 토</span><b>아리타 · 후쿠오카</b><small>도자기 쇼핑<span class="split"> · </span><wbr>20:00&nbsp;이노야</small></button><button data-jump-day="20"><span>12.20 일</span><b>하카타 역사 · 시내 쇼핑</b><small>도초지 · 구시다 신사<span class="split"> · </span><wbr>귀국</small></button></div></section><section id="explore" class="explore"><div class="schedule-column"><div class="schedule-heading"><div><p class="eyebrow">DAY BY DAY</p><h2>오늘은 어디에 갈까요?</h2></div><button id="print" class="quiet" title="선택한 날짜와 예약 정보 인쇄">인쇄 / PDF</button></div><div class="day-controls"><nav class="days" role="tablist" aria-label="날짜별 여행 일정"><button type="button" id="day-tab-17" role="tab" aria-controls="schedule" data-day="17">17<span>목</span></button><button type="button" id="day-tab-18" role="tab" aria-controls="schedule" data-day="18">18<span>금</span></button><button type="button" id="day-tab-19" role="tab" aria-controls="schedule" data-day="19">19<span>토</span></button><button type="button" id="day-tab-20" role="tab" aria-controls="schedule" data-day="20">20<span>일</span></button></nav><button type="button" class="mobile-map" id="mobile-map" aria-controls="map-shell" aria-pressed="false">지도</button></div><details class="distance-help"><summary>이동거리 표시 기준</summary><p>시내 구간은 Google 지도의 보행 경로, 공항 도착일·도시 간 구간은 도로 경로를 기준으로 표시했어요. 실제 이동 수단을 지정하는 뜻은 아니며 선택한 길·출입구에 따라 달라집니다. 텐진–공항은 철도 영업거리입니다.</p><p>거리에는 관광지 안의 산책, 매장 구경, 주유소 경유는 포함하지 않았어요. 18일은 신치와 글로버 가든 부근의 주차장을 각각 기준으로 삼았어요. 주차장 사이는 도로 거리, 주차장에서 식당과 정원까지는 보행 거리예요. 무료 공항 셔틀은 확인한 공식 안내에 거리가 없어 약 10분으로 표시했어요. 기본 경로는 2026.12.04, 다이다이 경유 구간은 12.07, 두 저녁 식당과 렌터카 반납점의 왕복 구간은 12.14에 확인했어요. 나가사키는 12.18 금요일 시간대의 Google 지도 예상 경로예요.</p></details><div id="schedule" role="tabpanel" aria-labelledby="day-tab-17" tabindex="0" aria-live="polite"></div></div><div class="map-column"><div class="map-shell" id="map-shell"><button id="return-event" type="button">← 일정으로 돌아가기</button><div class="map-header"><div><p class="eyebrow" id="map-day-label">12월 17일 방문 장소</p><h2 id="map-title" tabindex="-1">후쿠오카 성터</h2></div><span class="live-label">Google 지도</span></div><p class="map-help">장소를 선택하면 실제 지도가 표시됩니다. 일정의 장소 이름을 누르면 Google 상세 페이지가 열려요.</p><div id="place-picker" role="group" aria-label="지도에서 볼 장소 선택"></div><iframe id="google-map" class="google-map-frame" title="후쿠오카 성터 Google 지도" src="about:blank" loading="lazy" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe><div class="google-map-note">확대·축소하며 주변을 확인하세요. <a id="map-open" target="_blank" rel="noopener">Google 지도 크게 열기</a></div><div id="place-detail" aria-live="polite"></div><noscript><p class="map-help">장소 선택 기능에는 JavaScript가 필요합니다. <a href="https://www.google.com/maps?cid=15937891717272647870" target="_blank" rel="noopener">첫날 숙소의 Google 지도 열기</a></p></noscript></div></div></section><section class="practical" id="checklist" tabindex="-1"><h2>출발 전, 이것만 확인해요</h2><p><b>카이 운젠 식사</b> 석식·다음 날 조식 포함. 18일 석식은 17:30, 19일 조식은 08:00로 계획했어요. 석식은 17:30과 19:30 중 배정 시간을 확인해요.</p><p><b>렌터카 인수</b> 18일 08:30 출발을 위해 예약서의 10:00 인수를 08:15로 옮겨야 해요. 예약 변경 전 <a href="tel:+81924118694">하카타점</a>에 수속 소요 시간도 확인해요.</p><p><b>겨울 운전</b> 운젠은 산간 지역입니다. 숙소가 안내하는 겨울용 타이어 또는 체인 준비와 당일 도로 상황을 확인하세요.</p><p><b>20일 공항 이동</b> 텐진역에서 지하철 공항선 → 후쿠오카공항역(국내선) → 무료 셔틀 → 국제선. 호텔에서 짐을 찾은 뒤 14:50 전후 출발 계획입니다.</p><p><b>시간 기준</b> 예약된 시각 외 관광·운전 시간은 계획값입니다. 실시간 교통 정보가 아니며 날씨·정체에 따라 달라집니다.</p></section></div>
+<div data-screen="stories" class="page-top" hidden>
+<div class="screen-title"><p class="eyebrow">TRAVEL STORIES</p><h2>알고 가면 더 재미있는 이야기</h2></div>
+<div class="reading-layout">
+<aside class="contents"><h3>들를 곳을 조금 더 알아보기</h3><p>여행 순서대로 읽거나 궁금한 곳을 골라보세요.</p><nav id="book-index" aria-label="여행 이야기 목차"></nav>
+<label class="mobile-index">이야기 목차<select id="story-select" aria-label="이야기 목차"></select></label></aside>
+<div class="reading-main"><div id="reader" tabindex="-1"></div>
+<div class="story-grid" id="story-notes"><div data-note="museum"><article><span class="story-label">NAGASAKI · HISTORY</span><h3>나가사키의 기억을<br>마주하는 시간</h3><p>원폭 자료관·폭심지 공원·국립 추도평화기념관은 나가사키 시내에 모여 있습니다. 운젠 온천 근처의 도보 관광지는 아니며, 자료관에서 카이 운젠까지는 구글맵 확인 시 차량으로 약 1시간 15분입니다. 당일 도로 상황에 따라 달라집니다.</p><dl><dt>자료관</dt><dd>08:30–17:30 · 최종 입장 17:00</dd><dt>추천 관람</dt><dd>자료관 60분 · 폭심지는 여유 있을 때 선택</dd><dt>두 곳 거리</dt><dd>편도 약 270m · 왕복과 관람 약 25분</dd><dt>여행 기간</dt><dd>C구역 공사 중 · 나머지 구역 관람 가능</dd></dl><p class="story-caution">자료관 공식 FAQ의 기본 관람 시간은 1시간입니다. 영상과 설명을 꼼꼼히 보려면 더 여유가 필요해요. 자료관 관람 후 14:30에 바로 출발하거나, 폭심지 공원을 돌아보고 14:55까지 출발해요.</p><a href="https://nabmuseum.jp/genbaku/" target="_blank" rel="noopener">자료관 공식 안내</a> · <a href="https://www.google.com/maps/dir/?api=1&amp;origin=長崎原爆資料館&amp;destination=原爆落下中心地公園+長崎&amp;travelmode=walking" target="_blank" rel="noopener">폭심지 경로 보기</a> · <a href="https://nabmuseum.jp/oshirase/exhibition/" target="_blank" rel="noopener">공사 안내</a></article></div><div data-note="arita"><article><span class="story-label">SAGA · CERAMICS</span><h3>그릇을 고르는 즐거움,<br>아리타세라</h3><p>사가현 아리타의 도자기 전문점들이 모인 곳. 전통적인 그림 접시부터 일상에 쓰기 좋은 식기까지 한곳에서 비교하기 좋습니다. 주차 후 한 구역에서 쇼핑과 점심을 해결하는 구성입니다.</p><dl><dt>영업</dt><dd>10:00–17:00 · 점포별 차이 있음</dd><dt>추천 체류</dt><dd>점심 포함 약 1시간 35분</dd><dt>19일 기준</dt><dd><strong>14:15 출발 권장</strong> · 후쿠오카 호텔까지 약 1시간 40분</dd></dl><a href="https://www.arita.gr.jp/" target="_blank" rel="noopener">아리타세라 공식 안내</a></article></div></div>
+<nav class="reader-pager" aria-label="이야기 넘기기"></nav></div></div><details class="sources"><summary>확인한 공식 안내와 일정 기준</summary><p>예약 정보: 사용자가 제공한 항공·숙소·렌터카·식당 이미지 및 후속 메시지. 지역 역사·문화, 료칸·온천·사우나 안내, 카이 운젠 프로그램 및 천수대 출입 제한: 2026.12.07 공식 자료 확인. 체험 운영과 시설 이용은 현장 안내를 우선하며 예약 완료를 뜻하지 않습니다. 17일 점심 예약과 다이다이 경유 구간은 2026.12.07에 반영했습니다. 17일 센쇼와 19일 이노야의 저녁 예약, 지도와 이동거리는 2026.12.14에 업데이트했습니다. 18일 나가사키의 식사 후보, 글로버 가든, 두 주차장, 이동 경로와 카이 운젠 식사 안내는 2026.12.14에 확인했습니다. 그 외 관광과 주행 시간의 기본 확인일은 2026.12.04입니다. 차량 소요 시간은 확인 당시의 참고값이며 여행 당일 소요 시간을 보장하지 않습니다.</p><div><a href="https://hoshinoresorts.com/ja/hotels/kaiunzen/access/" target="_blank" rel="noopener">카이 운젠 교통·겨울 장비</a><a href="https://hoshinoresorts.com/ja/hotels/kaiunzen/dining/" target="_blank" rel="noopener">카이 운젠 식사</a><a href="https://www.arita.gr.jp/access/" target="_blank" rel="noopener">아리타세라</a><a href="https://www.nagasaki-chinatown.com/shop/595/" target="_blank" rel="noopener">가이라쿠엔</a><a href="https://glover-garden.jp/guide/" target="_blank" rel="noopener">글로버 가든</a><a href="https://www.city.nagasaki.lg.jp/page/4443.html" target="_blank" rel="noopener">시영 주차장</a><a href="https://car.orix.co.jp/shops/?shops_pk=678" target="_blank" rel="noopener">ORIX 하카타점</a><a href="https://nabmuseum.jp/genbaku/" target="_blank" rel="noopener">나가사키 원폭 자료관</a><a href="https://nabmuseum.jp/genbaku/faq/" target="_blank" rel="noopener">자료관 관람 시간 FAQ</a><a href="https://nabmuseum.jp/oshirase/exhibition/" target="_blank" rel="noopener">자료관 일부 공사</a><a href="https://www.at-nagasaki.jp/spot/124" target="_blank" rel="noopener">폭심지 공원</a><a href="https://www.peace-nagasaki.go.jp/opening-status" target="_blank" rel="noopener">국립 추도평화기념관</a><a href="https://yokanavi.com/spots/26928" target="_blank" rel="noopener">도초지</a><a href="https://yokanavi.com/spots/26906/" target="_blank" rel="noopener">구시다 신사</a><a href="https://yokanavi.com/features/274273" target="_blank" rel="noopener">구로다 가문 역사 산책</a><a href="https://yokanavi.com/spots/26898/" target="_blank" rel="noopener">후쿠오카 성터</a><a href="https://www.ohorikouen.jp/about/" target="_blank" rel="noopener">오호리 공원</a><a href="https://ohoriteien.jp/" target="_blank" rel="noopener">오호리 일본정원</a><a href="https://www.tablecheck.com/ja/shops/daidai/reserve" target="_blank" rel="noopener">미즈타키 다이다이 오호리 파크</a><a href="https://2955.jp/yoyaku/" target="_blank" rel="noopener">야키니쿠 센쇼</a><a href="https://www.tablecheck.com/ko/inoya-yuzushou" target="_blank" rel="noopener">이노야 시로가네</a><a href="https://www.visit-kyushu.com/en/destinations/" target="_blank" rel="noopener">규슈 관광기구 · 7개 현</a><a href="https://www.fukuoka-airport.jp/flight/transit/" target="_blank" rel="noopener">공항 무료 셔틀</a><a href="https://subway.city.fukuoka.lg.jp/appeal/" target="_blank" rel="noopener">지하철 공항선</a><a href="https://www.jorudan.co.jp/norikae/route/%E5%A4%A9%E7%A5%9E_%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF.html" target="_blank" rel="noopener">텐진–공항 철도 거리</a></div><p>지도는 각 장소의 Google 공식 삽입 지도를 표시합니다. 장소 선택 목록이나 일정의 ‘지도 보기’로 전환하고, 장소 이름을 누르면 해당 Google 상세 페이지가 열립니다. 지도는 인터넷 연결이 필요합니다. 한글 Pretendard와 영문·숫자 Satoshi 글꼴은 이 파일에 포함되어 있습니다. 고로칸 유적 전시관은 여행 기간 휴관 예정으로 일정에서 제외했습니다. 후쿠오카성 천수대도 2026년 12월 말까지 출입 제한 예정이므로 공개된 석벽·성문 구역을 중심으로 관람합니다. <a href="https://yokanavi.com/news/274144" target="_blank" rel="noopener">천수대 공식 출입 제한 안내</a></p><p class="font-credits">Typography: Satoshi — Copyright 2017–2021 Indian Type Foundry. All rights reserved. <a href="https://www.fontshare.com/licenses/itf-ffl" target="_blank" rel="noopener">ITF Free Font License</a> · Pretendard — Copyright © 2023 Kil Hyung-jin. SIL Open Font License 1.1.</p></details></div>
+<div data-screen="bookings" class="bookings page-top" hidden>
+<div class="screen-title"><p class="eyebrow">RESERVATION NOTES</p><h2>예약 정보 모아보기</h2></div>
+<nav class="booking-filter" aria-label="예약 종류"><button data-cat="entry">입국 신고</button><button data-cat="travel">항공·렌터카</button><button data-cat="hotels">숙소</button><button data-cat="food">식당</button></nav>
+<div data-booking="entry"><article class="arrival-card"><div class="arrival-heading"><div><p class="eyebrow">FIRST NIGHT · 12.17–18</p><h3>입국 정보 입력용 · 첫날 숙소</h3><p>바운시 바이 리가 후쿠오카 하카타<br><span>우편번호 812-0038 · 전화 092-292-1411</span></p></div><button type="button" class="quiet" data-stay-map="bouncee">숙소 지도 보기</button></div><div class="copy-grid"><div class="copy-field wide"><label for="arrival-hotel">호텔명 · Hotel name</label><div><input id="arrival-hotel" readonly value="BOUNCEE by RIHGA Fukuoka Hakata"><button type="button" data-copy-target="arrival-hotel" aria-label="호텔명 · Hotel name 복사">복사</button></div></div><div class="copy-field "><label for="arrival-postcode">우편번호 · 숫자만</label><div><input id="arrival-postcode" readonly value="8120038"><button type="button" data-copy-target="arrival-postcode" aria-label="우편번호 · 숫자만 복사">복사</button></div></div><div class="copy-field "><label for="arrival-phone">일본 내 전화번호 · 숫자만</label><div><input id="arrival-phone" readonly value="0922921411"><button type="button" data-copy-target="arrival-phone" aria-label="일본 내 전화번호 · 숫자만 복사">복사</button></div></div><div class="copy-field "><label for="arrival-prefecture">도도부현 · Prefecture</label><div><input id="arrival-prefecture" readonly value="FUKUOKA KEN"><button type="button" data-copy-target="arrival-prefecture" aria-label="도도부현 · Prefecture 복사">복사</button></div></div><div class="copy-field "><label for="arrival-city">시·구 · City</label><div><input id="arrival-city" readonly value="FUKUOKA SHI HAKATA KU"><button type="button" data-copy-target="arrival-city" aria-label="시·구 · City 복사">복사</button></div></div><div class="copy-field "><label for="arrival-street">상세 주소 · Street address</label><div><input id="arrival-street" readonly value="5-1 GIONMACHI"><button type="button" data-copy-target="arrival-street" aria-label="상세 주소 · Street address 복사">복사</button></div></div><div class="copy-field "><label for="arrival-international">국제전화 표기</label><div><input id="arrival-international" readonly value="+81 92-292-1411"><button type="button" data-copy-target="arrival-international" aria-label="국제전화 표기 복사">복사</button></div></div><div class="copy-field wide"><label for="arrival-english">전체 영문 주소</label><div><input id="arrival-english" readonly value="5-1 Gion-machi, Hakata-ku, Fukuoka-shi, Fukuoka 812-0038, Japan"><button type="button" data-copy-target="arrival-english" aria-label="전체 영문 주소 복사">복사</button></div></div><div class="copy-field wide"><label for="arrival-japanese">일본어 주소 · 현지 확인용</label><div><input id="arrival-japanese" readonly value="〒812-0038 福岡県福岡市博多区祇園町5-1"><button type="button" data-copy-target="arrival-japanese" aria-label="일본어 주소 · 현지 확인용 복사">복사</button></div></div></div><details class="copy-all"><summary>숙소 정보 한 번에 복사하기</summary><textarea id="arrival-all" readonly rows="8" aria-label="첫날 숙소 전체 정보">Hotel: BOUNCEE by RIHGA Fukuoka Hakata
 Address: 5-1 Gion-machi, Hakata-ku, Fukuoka-shi, Fukuoka 812-0038, Japan
 Postal code: 8120038
 Prefecture: FUKUOKA KEN
 City: FUKUOKA SHI HAKATA KU
 Street address: 5-1 GIONMACHI
 Telephone (Japan): 0922921411
-Telephone (International): +81 92-292-1411</textarea><button type="button" class="quiet" data-copy-target="arrival-all">전체 복사</button></details><p id="copy-status" role="status" aria-live="polite"></p><p class="arrival-source">호텔 공식 안내 기준 · 2026.12.04 확인. <a href="https://www.rihga.co.jp/bouncee-fukuoka-hakata/access/" target="_blank" rel="noopener">주소·전화 확인</a> · <a href="https://www.rihga.com/bouncee-fukuoka-hakata/location/" target="_blank" rel="noopener">영문 안내</a></p></article><div class="booking-grid"><div><span>FLIGHTS</span><h3>왕복 항공</h3><p>12/17 TW203 · ICN 10:10 → FUK 11:35<br>12/20 TW206 · FUK 17:20 → ICN 18:50</p><small>첨부 항공권은 2명분 · 전체 인원은 렌터카·식당 예약 기준 5명</small></div><div><span>RENTAL CAR · ORIX</span><h3>하카타 인수 / 텐진 반납</h3><p>12/18 09:30 하카타역 하카타구치점 인수 계획<br>12/19 16:20–16:35 텐진다이묘점 반납 계획</p><small><strong>인수 예약 변경 필요: 현재 10:00 → 희망 09:30.</strong><br>반납 예약 17:00 · 실제 예약은 변경하지 않았어요.</small></div><div><span>LUNCH · CONFIRMED</span><h3><a href="https://www.google.com/maps?cid=15471653356998103554" target="_blank" rel="noopener">미즈타키 다이다이 오호리 파크</a></h3><p><strong>12/17 14:00 · 5명 · 예약 확정</strong><br>미즈타키(닭고기 전골) 5인분 · 기본 전채 포함</p><small>水炊き橙 大濠公園店<br>주소: 〒810-0074 福岡県福岡市中央区大手門1-8-14<br>전화: <a href="tel:+81927260012">092-726-0012</a> · 예약 확인서 기준</small></div><div><span>DINNER · CONFIRMED</span><h3><a href="https://maps.app.goo.gl/xzWJpEjfZcz5oCqP8" target="_blank" rel="noopener">야키니쿠 센쇼</a></h3><p><strong>12/17(목) 19:00 · 예약 확정</strong><br>야키니쿠 · 焼肉 仙匠</p><small>福岡和牛焼肉すき焼仙匠<br>〒810-0012 福岡市中央区白金1-4-1<br>전화 <a href="tel:+81925222955">092-522-2955</a></small></div><div><span>DINNER · CONFIRMED</span><h3><a href="https://www.google.com/maps?cid=545795668977228467" target="_blank" rel="noopener">이노야 시로가네</a></h3><p><strong>12/19(토) 20:00 · 5명 · 예약 확정</strong><br>이자카야 · Inoya.</p><small>いのや。白金店<br>〒810-0012 福岡市中央区白金2-11-30 コープオリンピア平尾 103<br>전화 <a href="tel:+81927917718">092-791-7718</a><br>매장 안쪽의 조용한 자리를 요청했어요. 좌석 배정은 현장에서 확인해요.</small></div></div></section>
- <section class="practical"><h2>출발 전, 이것만 확인해요</h2><p><b>카이 운젠 식사</b> 석식·다음 날 조식 포함. 18일 18:00 석식, 19일 08:00 조식은 희망 시각으로 실제 배정 시간을 확인하세요.</p><p><b>렌터카 인수</b> 18일 09:30 인수로 변경 가능한지 확인하세요. 현재 예약은 10:00이며, 일정표의 희망 시각과 다릅니다.</p><p><b>겨울 운전</b> 운젠은 산간 지역입니다. 숙소가 안내하는 겨울용 타이어 또는 체인 준비와 당일 도로 상황을 확인하세요.</p><p><b>20일 공항 이동</b> 텐진역에서 지하철 공항선 → 후쿠오카공항역(국내선) → 무료 셔틀 → 국제선. 호텔에서 짐을 찾은 뒤 14:50 전후 출발 계획입니다.</p><p><b>시간 기준</b> 예약된 시각 외 관광·운전 시간은 계획값입니다. 실시간 교통 정보가 아니며 날씨·정체에 따라 달라집니다.</p></section>
- <details class="sources"><summary>확인한 공식 안내와 일정 기준</summary><p>예약 정보: 사용자가 제공한 항공·숙소·렌터카·식당 이미지 및 후속 메시지. 지역 역사·문화, 료칸·온천·사우나 안내, 카이 운젠 프로그램 및 천수대 출입 제한: 2026.12.07 공식 자료 확인. 체험 운영과 시설 이용은 현장 안내를 우선하며 예약 완료를 뜻하지 않습니다. 17일 점심 예약과 다이다이 경유 구간은 2026.12.07에 반영했습니다. 17일 센쇼와 19일 이노야의 저녁 예약, 지도와 이동거리는 2026.12.14에 업데이트했습니다. 그 외 관광 안내 및 Google 지도 이동 시간 확인일: 2026.12.04. 차량 소요 시간은 확인 당시의 참고값이며 여행 당일 소요 시간을 보장하지 않습니다.</p><div><a href="https://hoshinoresorts.com/ja/hotels/kaiunzen/access/" target="_blank" rel="noopener">카이 운젠 교통·겨울 장비</a><a href="https://hoshinoresorts.com/ja/hotels/kaiunzen/dining/" target="_blank" rel="noopener">카이 운젠 식사</a><a href="https://www.arita.gr.jp/access/" target="_blank" rel="noopener">아리타세라</a><a href="https://nabmuseum.jp/genbaku/" target="_blank" rel="noopener">나가사키 원폭 자료관</a><a href="https://nabmuseum.jp/genbaku/faq/" target="_blank" rel="noopener">자료관 관람 시간 FAQ</a><a href="https://nabmuseum.jp/oshirase/exhibition/" target="_blank" rel="noopener">자료관 일부 공사</a><a href="https://www.at-nagasaki.jp/spot/124" target="_blank" rel="noopener">폭심지 공원</a><a href="https://www.peace-nagasaki.go.jp/opening-status" target="_blank" rel="noopener">국립 추도평화기념관</a><a href="https://yokanavi.com/spots/26928" target="_blank" rel="noopener">도초지</a><a href="https://yokanavi.com/spots/26906/" target="_blank" rel="noopener">구시다 신사</a><a href="https://yokanavi.com/features/274273" target="_blank" rel="noopener">구로다 가문 역사 산책</a><a href="https://yokanavi.com/spots/26898/" target="_blank" rel="noopener">후쿠오카 성터</a><a href="https://www.ohorikouen.jp/about/" target="_blank" rel="noopener">오호리 공원</a><a href="https://ohoriteien.jp/" target="_blank" rel="noopener">오호리 일본정원</a><a href="https://www.tablecheck.com/ja/shops/daidai/reserve" target="_blank" rel="noopener">미즈타키 다이다이 오호리 파크</a><a href="https://2955.jp/yoyaku/" target="_blank" rel="noopener">야키니쿠 센쇼</a><a href="https://www.tablecheck.com/ko/inoya-yuzushou" target="_blank" rel="noopener">이노야 시로가네</a><a href="https://www.visit-kyushu.com/en/destinations/" target="_blank" rel="noopener">규슈 관광기구 · 7개 현</a><a href="https://www.fukuoka-airport.jp/flight/transit/" target="_blank" rel="noopener">공항 무료 셔틀</a><a href="https://subway.city.fukuoka.lg.jp/appeal/" target="_blank" rel="noopener">지하철 공항선</a><a href="https://www.jorudan.co.jp/norikae/route/%E5%A4%A9%E7%A5%9E_%E7%A6%8F%E5%B2%A1%E7%A9%BA%E6%B8%AF.html" target="_blank" rel="noopener">텐진–공항 철도 거리</a></div><p>지도는 각 장소의 Google 공식 삽입 지도를 표시합니다. 장소 선택 목록이나 일정의 ‘지도 보기’로 전환하고, 장소 이름을 누르면 해당 Google 상세 페이지가 열립니다. 지도는 인터넷 연결이 필요합니다. 한글 Pretendard와 영문·숫자 Satoshi 글꼴은 이 파일에 포함되어 있습니다. 고로칸 유적 전시관은 여행 기간 휴관 예정으로 일정에서 제외했습니다. 후쿠오카성 천수대도 2026년 12월 말까지 출입 제한 예정이므로 공개된 석벽·성문 구역을 중심으로 관람합니다. <a href="https://yokanavi.com/news/274144" target="_blank" rel="noopener">천수대 공식 출입 제한 안내</a></p><p class="font-credits">Typography: Satoshi — Copyright 2017–2021 Indian Type Foundry. All rights reserved. <a href="https://www.fontshare.com/licenses/itf-ffl" target="_blank" rel="noopener">ITF Free Font License</a> · Pretendard — Copyright © 2023 Kil Hyung-jin. SIL Open Font License 1.1.</p></details>
- <footer>OUR KYUSHU DAYS <span>가족과 함께, 천천히 기억할 겨울.</span></footer>
+Telephone (International): +81 92-292-1411</textarea><button type="button" class="quiet" data-copy-target="arrival-all">전체 복사</button></details><p id="copy-status" role="status" aria-live="polite"></p><p class="arrival-source">호텔 공식 안내 기준 · 2026.12.04 확인. <a href="https://www.rihga.co.jp/bouncee-fukuoka-hakata/access/" target="_blank" rel="noopener">주소·전화 확인</a> · <a href="https://www.rihga.com/bouncee-fukuoka-hakata/location/" target="_blank" rel="noopener">영문 안내</a></p></article></div>
+<div data-booking="travel" class="booking-grid"><div><span>FLIGHTS</span><h3>왕복 항공</h3><p>12/17 TW203 · ICN 10:10 → FUK 11:35<br>12/20 TW206 · FUK 17:20 → ICN 18:50</p><small>첨부 항공권은 2명분 · 전체 인원은 렌터카·식당 예약 기준 5명</small></div><div><span>RENTAL CAR · ORIX</span><h3>하카타 인수 / 텐진 반납</h3><p>12/18 08:15 하카타역 하카타구치점 인수 목표<br>08:30 나가사키 출발 목표<br>12/19 16:20–16:35 텐진다이묘점 반납 계획</p><small><strong>인수 예약 변경 필요 · 예약서 10:00 → 희망 08:15</strong><br>라쿠텐 예약 안내상 시간 변경은 취소 후 재예약 방식이에요. 먼저 차량 재고와 취소 수수료를 확인하세요.<br><a href="tel:+81924118694">하카타점 092-411-8694</a> · <a href="https://car.orix.co.jp/shops/?shops_pk=678" target="_blank" rel="noopener">영업시간</a><br>19일 반납 예약은 17:00예요.</small></div></div>
+<div data-booking="hotels" class="booking-grid"><div><span>12.17 THU · HAKATA</span><h3><button data-stay-map="bouncee">바운시 바이 리가 후쿠오카 하카타 ↗</button></h3><p>17일 15:00부터 체크인 · 18일 08:00 체크아웃 계획</p><small>객실 2개 · 조식 미포함<br>福岡市博多区祇園町5-1</small></div>
+<div><span>12.18 FRI · UNZEN</span><h3><button data-stay-map="kai">호시노 리조트 카이 운젠 ↗</button></h3><p>18일 14:30부터 체크인 · 19일 11:00까지 체크아웃</p><small>석식과 다음 날 조식 포함 · 17:30 석식과 08:00 조식 희망<br>長崎県雲仙市小浜町雲仙321</small></div>
+<div><span>12.19 SAT · TENJIN</span><h3><button data-stay-map="grand">니시테츠 그랜드 호텔 ↗</button></h3><p>19일 16:00 도착 · 20일 10:00 체크아웃 계획</p><small>20일 오후까지 짐 보관 예정<br>福岡市中央区大名2-6-60</small></div></div>
+<div data-booking="food" class="booking-grid"><div><span>LUNCH · CONFIRMED</span><h3><a href="https://www.google.com/maps?cid=15471653356998103554" target="_blank" rel="noopener">미즈타키 다이다이 오호리 파크</a></h3><p><strong>12/17 14:00 · 5명 · 예약 확정</strong><br>미즈타키(닭고기 전골) 5인분 · 기본 전채 포함</p><small>水炊き橙 大濠公園店<br>주소: 〒810-0074 福岡県福岡市中央区大手門1-8-14<br>전화: <a href="tel:+81927260012">092-726-0012</a> · 예약 확인서 기준</small></div><div><span>DINNER · CONFIRMED</span><h3><a href="https://maps.app.goo.gl/xzWJpEjfZcz5oCqP8" target="_blank" rel="noopener">야키니쿠 센쇼</a></h3><p><strong>12/17(목) 19:00 · 예약 확정</strong><br>야키니쿠 · 焼肉 仙匠</p><small>福岡和牛焼肉すき焼仙匠<br>〒810-0012 福岡市中央区白金1-4-1<br>전화 <a href="tel:+81925222955">092-522-2955</a></small></div><div><span>LUNCH · 12.18 FRI</span><h3><a href="https://www.google.com/maps?cid=7190874890186825522" target="_blank" rel="noopener">가이라쿠엔 · 신치 차이나타운</a></h3><p>12/18(금) 11:00 · 점심 후보 · 예약 없음</p><small>長崎市新地町10-16<br>당일 영업과 대기 상황에 따라 가까운 다른 식당을 이용해요.</small></div><div><span>DINNER · CONFIRMED</span><h3><a href="https://www.google.com/maps?cid=545795668977228467" target="_blank" rel="noopener">이노야 시로가네</a></h3><p><strong>12/19(토) 20:00 · 5명 · 예약 확정</strong><br>이자카야 · Inoya.</p><small>いのや。白金店<br>〒810-0012 福岡市中央区白金2-11-30 コープオリンピア平尾 103<br>전화 <a href="tel:+81927917718">092-791-7718</a><br>매장 안쪽의 조용한 자리를 요청했어요. 좌석 배정은 현장에서 확인해요.</small></div></div>
+<p class="secondary">가족 공유용으로 예약번호와 확인키는 제외했어요.</p></div>
+<footer>OUR KYUSHU DAYS <span>가족과 함께, 천천히 기억할 겨울.</span></footer>
 </main>
 <script>
 const PLACES={
  fukuoka:{name:'후쿠오카',short:'후쿠오카 · 17·19·20일',type:'hotel',label:'CITY',note:'첫날과 마지막 날의 도시 산책. 숙소·식당은 후쿠오카 확대 지도에서 확인하세요.',query:'福岡市 天神'},
  airport:{name:'후쿠오카공항 국제선',short:'공항 국제선',type:'airport',label:'AIR',note:'12/17 11:35 도착 · 12/20 17:20 출발. 귀국일은 텐진역 공항선 → 후쿠오카공항역(국내선) → 무료 셔틀 → 국제선. 15:30–15:40 국제선 도착 목표.',query:'福岡空港 国際線ターミナル'},
- bouncee:{name:'바운시 바이 리가 후쿠오카 하카타',short:'바운시 바이 리가',type:'hotel',label:'宿',note:'12/17–18 · 객실 2개 · 조식 미포함. 체크인 15:00부터 / 체크아웃 기한 11:00. 여행 계획상 18일 09:00 체크아웃.',address:'福岡市博多区祇園町5-1',query:'バウンシー バイ リーガ 福岡博多 祇園町5-1'},
+ bouncee:{name:'바운시 바이 리가 후쿠오카 하카타',short:'바운시 바이 리가',type:'hotel',label:'宿',note:'12/17–18 · 객실 2개 · 조식 미포함. 체크인 15:00부터 / 체크아웃 기한 11:00. 여행 계획상 18일 08:00 체크아웃.',address:'福岡市博多区祇園町5-1',query:'バウンシー バイ リーガ 福岡博多 祇園町5-1'},
  tochoji:{name:'도초지',short:'도초지',type:'park',label:'寺',note:'12/20 오전 40–45분. 806년 구카이 창건으로 전해지는 사찰. 높이 10.8m의 목조 후쿠오카 대불과 구로다 가문의 묘역이 주요 볼거리입니다.',address:'福岡市博多区御供所町2-4',query:'東長寺 福岡市博多区御供所町2-4'},
  kushida:{name:'구시다 신사',short:'구시다 신사',type:'park',label:'社',note:'12/20 오전 30분. 하카타를 수호하는 대표 신사로 기온 야마카사 축제의 중심입니다. 도초지와 함께 하카타 옛 도심을 둘러보세요.',address:'福岡市博多区上川端町1-41',query:'櫛田神社 福岡'},
  daidai:{name:'미즈타키 다이다이 오호리 파크',short:'다이다이 · 17일 14:00',type:'dining',label:'食',note:'12/17 14:00 · 5명 예약 확정. 미즈타키(닭고기 전골) 5인분 · 기본 전채 포함. 예약 확인서 전화 092-726-0012.',address:'〒810-0074 福岡県福岡市中央区大手門1-8-14',query:'博多水炊き専門 橙 大濠公園店'},
  sensho:{name:'야키니쿠 센쇼',short:'센쇼 · 17일 19:00',type:'dining',label:'食',note:'12/17(목) 19:00 예약 확정. 규슈산 흑모와규를 맛볼 수 있는 야키니쿠 전문점이에요. Google 지도에는 福岡和牛焼肉すき焼仙匠으로 표시돼요.',address:'〒810-0012 福岡市中央区白金1-4-1',query:'福岡和牛焼肉すき焼仙匠 福岡市中央区白金1-4-1',link:'https://maps.app.goo.gl/xzWJpEjfZcz5oCqP8'},
  inoya:{name:'이노야 시로가네',short:'이노야 · 19일 20:00',type:'dining',label:'食',note:'12/19(토) 20:00 · 5명 예약 확정. 유자와 고추로 만든 양념을 요리에 쓰는 이자카야예요. 매장 안쪽의 조용한 자리를 요청해 두었고, 자리 배정은 현장에서 확인해요.',address:'〒810-0012 福岡市中央区白金2-11-30 コープオリンピア平尾 103',query:'いのや 白金店 福岡市中央区白金2-11-30',link:'https://maps.app.goo.gl/eprEih2BXZCJAcku8'},
- pickup:{name:'ORIX 하카타역 하카타구치점',short:'렌터카 인수',type:'rental',label:'車',note:'12/18 09:30 인수 → 10:00 출발 계획. 현재 예약은 10:00이므로 09:30으로 변경 필요. 실제 예약은 변경하지 않았습니다.',address:'福岡市博多区博多駅前2-3-24',query:'オリックスレンタカー 福岡市博多区博多駅前2-3-24'},
+ pickup:{name:'ORIX 하카타역 하카타구치점',short:'렌터카 인수',type:'rental',label:'車',note:'12/18 08:15 인수, 08:30 나가사키 출발 목표. 예약서상 인수 시각은 10:00예요. 사전 변경이 필요해요. 금요일 08:00 영업 시작 · 092-411-8694.',address:'福岡市博多区博多駅前2-3-24',query:'オリックスレンタカー 福岡市博多区博多駅前2-3-24'},
  kai:{name:'카이 운젠',short:'카이 운젠 · 18일 숙박',type:'hotel',label:'宿',note:'12/18–19 · 체크인 14:30부터 / 체크아웃 11:00. 석식·다음 날 조식 포함 확정. 내비게이션은 주소로 검색하세요.',address:'長崎県雲仙市小浜町雲仙321',query:'界 雲仙 長崎県雲仙市小浜町雲仙321'},
- jigoku:{name:'운젠 지옥',short:'운젠 지옥',type:'park',label:'湯',note:'18일 체크인 후 16:45–17:15 주변 산책. 19일은 10:40부터 숙소 근처만 15분 산책하고 11:00 출발. 어두워지거나 노면이 미끄러우면 짧게 마무리하세요.',query:'雲仙地獄'},
+ jigoku:{name:'운젠 지옥',short:'운젠 지옥',type:'park',label:'湯',note:'18일에는 체크인 후 해가 지기 전에 20~30분 정도 둘러봐요. 19일은 10:40부터 숙소 근처만 15분 산책하고 11:00 출발. 어두워지거나 노면이 미끄러우면 짧게 마무리하세요.',query:'雲仙地獄'},
  arita:{name:'아리타세라',short:'아리타세라 · 도자기',type:'option',label:'器',note:'19일 12:40 전후 도착 → 점심 → 도자기 쇼핑. 후쿠오카 16시 도착을 위해 14:15 출발 권장. 영업 10:00–17:00, 점포별 차이 있음.',address:'佐賀県西松浦郡有田町赤坂丙2351-169',query:'アリタセラ 赤坂丙2351-169',link:'https://maps.app.goo.gl/Ab6eQhtZERZKcwKC9'},
- museum:{name:'나가사키 원폭 자료관',short:'나가사키 · 원폭 자료관',type:'option',label:'史',note:'12/18 13:50–14:50, 약 1시간 관람. 공식 FAQ도 1시간을 기본 관람 시간으로 안내합니다. 영상까지 천천히 보면 추가 시간 필요. 08:30–17:30, 최종 입장 17:00. 여행 기간 C구역 공사 중.',address:'長崎市平野町7-8',query:'長崎原爆資料館'},
- hypocenter:{name:'원폭 폭심지 공원',short:'폭심지 공원 · 선택',type:'park',label:'碑',note:'자료관에서 약 400m·약 6분(구글맵 확인). 왕복 이동과 관람에 총 25–30분을 생각하세요. 일찍 도착해 15:00 운젠 출발을 지킬 수 있을 때만 선택 방문.',query:'原爆落下中心地公園 長崎'},
+ shinchi:{name:'신치 차이나타운 · 리파크 주차장',short:'신치 주차장',type:'parking',note:'신치 차이나타운에는 전용 주차장이 없어요. 주차 후보는 미쓰이 리파크예요. 만차일 때는 가까운 유료 주차장을 이용해요.',address:'長崎市新地町8-3',query:'三井のリパーク 長崎新地中華街 長崎市新地町8-3'},
+ lunch:{name:'신치 차이나타운 · 가이라쿠엔',short:'가이라쿠엔 · 짬뽕',type:'dining',note:'11:00 점심 후보인 가이라쿠엔(会楽園)에서 나가사키 짬뽕을 맛봐요. 예약은 하지 않았어요. 휴무일이 일정하지 않아 문이 닫혔거나 줄이 길면 근처 짬뽕집으로 바꿔요.',address:'長崎市新地町10-16',query:'会楽園 長崎市新地町10-16'},
+ matsu:{name:'나가사키 시영 마쓰가에마치 주차장',short:'정원 근처 주차장',type:'parking',note:'글로버 가든에는 전용 주차장이 없어요. 시영 주차장에서 정원까지 오르막이 이어져요. 지하 주차장 높이 제한은 2m예요.',address:'長崎市松が枝町4-22',query:'長崎市松が枝町駐車場 松が枝町4-22'},
+ glover:{name:'글로버 가든',short:'글로버 가든',type:'park',note:'12/18 12:25~13:00 짧은 관람. 옛 글로버 저택과 나가사키항 전망을 중심으로 둘러봐요. 오르막이 있어 여유 있게 걷고 입구에서 짧은 관람 동선을 확인해요.',address:'長崎市南山手町8-1',query:'グラバー園 長崎市南山手町8-1'},
+ museum:{name:'나가사키 원폭 자료관',short:'원폭 자료관',type:'option',note:'12/18 13:30~14:30, 약 1시간 관람. 12월에는 08:30~17:30에 문을 열고 입장은 17:00까지예요. 방문일에는 C구역 전시를 쉬어요.',address:'長崎市平野町7-8',query:'長崎原爆資料館'},
+ hypocenter:{name:'원폭 폭심지 공원',short:'폭심지 공원 · 선택',type:'park',note:'자료관에서 편도 약 270m예요. 자료관을 제시간에 나오면 공원에서 잠시 묵념하고 14:55까지 주차장으로 돌아와요. 늦어지면 운젠으로 바로 출발해요.',query:'原爆落下中心地公園 長崎'},
  memorial:{name:'국립 나가사키 원폭 사망자 추도평화기념관',short:'국립 추도평화기념관',type:'park',label:'祈',note:'희생자를 추도하는 공간. 12월 08:30–17:30, 무료. 시간이 허락하면 폭심지 공원 대신 선택하세요.',address:'長崎市平野町7-8',query:'国立長崎原爆死没者追悼平和祈念館'},
  peacepark:{name:'나가사키 평화공원',short:'평화공원',type:'park',label:'祈',note:'평화기념상이 있는 공원. 자료관·폭심지·기념관 전체를 모두 넣기보다 1–2곳을 골라 둘러보세요.',query:'長崎 平和公園'},
  grand:{name:'니시테츠 그랜드 호텔',short:'니시테츠 그랜드',type:'hotel',label:'宿',note:'12/19–20 숙박 확정. 19일 짐을 먼저 내리고 렌터카를 반납하면 편합니다.',address:'福岡市中央区大名2-6-60',query:'西鉄グランドホテル'},
@@ -420,7 +629,7 @@ const PLACES={
  garden:{name:'오호리 공원 일본정원',short:'일본정원',type:'park',label:'庭',note:'12월 09:00–17:00, 최종 입장 16:45. 17일 시간과 체력이 남으면 짧게 들르는 선택 방문지입니다.',query:'大濠公園 日本庭園'}
 };
 const e=(time,title,note,place='',status='')=>({time,title,note,place,status});
-function tripDays(){const days = {
+function tripDays(visitPark=false){const days = {
  '17':{title:'성터와 호수, 후쿠오카의 첫날',sub:'후쿠오카 성터 · 오호리 공원 · 야키니쿠',events:[
  e('10:10','인천 출발 · TW203','11:35 후쿠오카 도착.','airport','확정'),
  e('13:00','호텔에 짐 보관','입국 수속에 따라 조정. 짐을 맡긴 뒤 14:00 점심 예약에 맞춰 식당으로 향합니다.','bouncee'),
@@ -430,18 +639,22 @@ function tripDays(){const days = {
  e('17:30','호텔 체크인 · 휴식','바운시 바이 리가로 돌아와 저녁 전 휴식. 체크인은 15시부터.','bouncee'),
  e('19:00','야키니쿠 센쇼','시로가네의 센쇼에서 첫 저녁을 먹어요. 간판에서 仙匠 두 글자를 찾으면 돼요.','sensho','확정'),
  e('식사 후','호텔 복귀','바운시 바이 리가로 돌아와 다음 날 운전을 앞두고 푹 쉬어요.','bouncee')],foot:'14:00 다이다이 점심과 19:00 센쇼 저녁은 예약이 확정됐어요. 점심이 길어지면 성터와 공원 산책을 조금 줄여 저녁 전에 쉴 시간을 남겨요.'},
- '18':{title:'나가사키의 기억, 운젠의 밤',sub:'원폭 자료관 경유 · 카이 운젠 석식 포함',events:[
- e('09:00','체크아웃','호텔 조식은 미포함. 짐을 챙겨 ORIX 하카타역 하카타구치점으로 이동.','bouncee'),
- e('09:30','렌터카 인수','차량 수속·차량 확인 후 10:00 출발. 현재 10:00 예약을 09:30으로 변경해야 가능한 일정입니다.','pickup','예약 변경 필요'),
- e('10:00','나가사키로 출발','고속도로 이용 시 지도 기준 약 2시간 5분. 주차 등을 포함해 12:15 전후 도착 목표.'),
- e('12:15–13:45','나가사키에서 점심','식사 시간 1시간 30분. 자료관 가까운 식당을 골라 이동 시간을 줄입니다.'),
- e('13:50–14:50','나가사키 원폭 자료관','약 1시간 핵심 전시 관람. 공식 기본 관람 시간도 1시간입니다. 여행 기간 C구역은 공사 중.','museum'),
- e('여유 시','폭심지 공원','자료관에서 약 400m·약 6분. 왕복·관람에 25–30분 추가. 일찍 도착해 15:00 출발을 유지할 수 있을 때만 방문합니다.','hypocenter','선택'),
- e('15:00','운젠으로 출발','지도상 약 1시간 15분. 16:30 이전 도착을 위해 바로 이동하며, 교통 지연 시 폭심지는 생략.'),
- e('16:15–16:25','카이 운젠 도착 · 체크인','16:30 이전 도착 목표. 객실에 짐을 풀고 잠시 쉬어갑니다.','kai'),
- e('16:45–17:15','운젠 주변 산책','숙소 주변과 운젠 지옥을 가볍게 둘러보고 저녁 전에 돌아오기. 어두워지면 짧게 마무리.','jigoku'),
- e('18:00','숙소에서 석식','석식 포함. 18:00은 희망 시각이며 숙소의 실제 배정 시간에 맞춰 조정합니다.','kai','식사 포함'),
- e('20:00','온천 · 휴식','저녁 식사 후 느긋하게 온천을 즐기고 쉬는 시간.','kai')],foot:'운젠 16:30 이전 도착을 우선한 계획입니다. 점심 90분·자료관 60분을 지키려면 10시 출발이 중요합니다. 나가사키 도착이 늦어질 경우에는 운젠 도착 목표도 늦어질 수 있습니다.'},
+ '18':{title:'나가사키의 항구에서 운젠 온천까지',sub:'신치 차이나타운 · 글로버 가든 · 원폭 자료관 · 카이 운젠',events:[
+ e('08:00','체크아웃','호텔 조식은 없어요. 짐을 모두 챙겨 8시에 바로 호텔을 나설 수 있게 준비해요.','bouncee'),
+ e('08:15','렌터카 인수','ORIX 하카타역 하카타구치점에서 차량을 받아요. 기존 10:00 예약을 앞당기고 15분 안에 수속을 마칠 수 있는지 미리 확인해요.','pickup','예약 변경 필요'),
+ e('08:30','나가사키로 출발','목적지는 신치 차이나타운 근처 주차장이에요. 고속도로 기준 약 2시간 10분을 잡았어요.','','출발 목표'),
+ e('10:40 전후','신치 차이나타운 도착','리파크에 주차하고 중화가 입구와 골목을 구경해요. 12:10까지 주차와 점심에 90분을 잡았어요.','shinchi'),
+ e('11:00–12:05','나가사키 짬뽕 · 가이라쿠엔','11시에 문을 여는 가이라쿠엔(会楽園)이 첫 후보예요. 쉬는 날이거나 대기가 길면 같은 거리에서 바로 입장할 수 있는 짬뽕집으로 가요.','lunch','예약 없음'),
+ e('12:10','글로버 가든으로 출발','점심을 마치고 차를 찾아 마쓰가에마치 시영 주차장으로 가요. 정원까지 완만한 길과 오르막이 이어져요.','matsu'),
+ e('12:25–13:00','글로버 가든','옛 글로버 저택의 넓은 베란다와 항구 전망을 중심으로 35분만 둘러봐요. 입장할 때 가장 짧은 길을 물어보세요.','glover'),
+ e('13:10','원폭 자료관으로 출발','정원에서 주차장으로 돌아와 출발해요. 시내 이동과 주차에 약 20분을 잡았어요.'),
+ e('13:30–14:30','나가사키 원폭 자료관','오전 11시 2분에 멈춘 시계와 당시 사람들의 일상을 담은 자료를 중심으로 1시간 정도 관람해요. C구역은 전시 교체 중이에요.','museum'),
+ ...(visitPark?[e('14:30–14:55','폭심지 공원','기념비 앞에서 잠시 묵념하고 자료관 주차장으로 돌아와요.','hypocenter','선택')]:[]),
+ e(visitPark?'14:55':'14:30','운젠으로 출발','자료관 주차장에서 카이 운젠까지 약 1시간 15분이에요. 출발 전에 길 안내에서 예상 도착 시각을 확인해요.'),
+ e(visitPark?'16:10 전후':'15:45 전후','카이 운젠 도착 · 체크인','짐을 풀고 잠시 쉬어요. 체크인할 때 포함된 석식과 다음 날 조식 시간을 확인해요.','kai'),
+ e(visitPark?'16:35–17:00':'16:10–16:40','운젠 주변 산책','료칸 옆 운젠 지옥에서 하얀 수증기가 피어오르는 풍경을 구경해요. 어두워지기 전에 돌아와요.','jigoku'),
+ e('17:30','숙소에서 석식','이른 저녁을 희망해요. 숙소에서 안내하는 17:30과 19:30 중 실제 배정받은 시간에 맞춰요.','kai','식사 포함'),
+ e('19:30 전후','온천 · 휴식','저녁 식사를 마치고 쉬었다가 온천을 즐겨요. 석식이 19:30으로 배정되면 온천도 그만큼 늦춰요.','kai')],foot:'16:30 전 운젠 도착이 목표예요. 길이 막히거나 점심이 늦어지면 정원에서 항구 전망만 보고, 자료관 관람 후 바로 운젠으로 출발해요.'},
  '19':{title:'아리타의 그릇, 후쿠오카의 저녁',sub:'운젠 → 아리타세라 → 후쿠오카 · 이자카야',events:[
  e('08:00','포함된 조식','08:00은 희망 시각으로 숙소 확인 필요. 식사 후 온천 전에 짐을 미리 정리합니다.','kai','식사 포함'),
  e('09:00–10:30','아침 온천','1시간 30분 동안 온천과 휴식. 옷 갈아입는 시간을 포함해 10:30까지 마무리합니다.','kai'),
@@ -475,8 +688,13 @@ function tripDays(){const days = {
  return days;
 }
 
+// Nagasaki route and four new place embeds verified on 2026-12-14.
 // Google Maps Share > Embed a map. Base 2026-12-04, Daidai 12-07, Sensho and Inoya 12-14.
 const GOOGLE_EMBEDS = {
+lunch:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3355.898257461825!2d129.8757604!3d32.741892199999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35155315a0cd8105%3A0x63cb1e9d1ddc9f32!2sKairakuen!5e0!3m2!1sko!2skr!4v1797244570947!5m2!1sko!2skr',
+  glover:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3356.1829885472052!2d129.8691886!3d32.734331399999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35155384824480df%3A0xebc85b717b0fdb9b!2z6riA66Gc67KEIOqwgOuToA!5e0!3m2!1sko!2skr!4v1797244570946!5m2!1sko!2skr',
+  shinchi:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3355.9108254551043!2d129.874649!3d32.7415585!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35155378699bcc6b%3A0x348163e3adb57ced!2sMitsuino%20Repark%20Nagasakishinchichukagai%20Parking%20Lot!5e0!3m2!1sko!2skr!4v1797244570946!5m2!1sko!2skr',
+  matsu:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3356.112651003904!2d129.8693503!3d32.73619929999999!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3515530fe04f9975%3A0xa277f4e195175007!2sNagasakishi%20Matsugaecho%20Parking%20Lot!5e0!3m2!1sko!2skr!4v1797244570946!5m2!1sko!2skr',
   daidai:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.6040670452203!2d130.3814835!3d33.589627899999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3541922de9fb3c6f%3A0xd6b65ac17fda1202!2z7Z6I7Lm07YOA66-47KaI7YOA7YKkIOuLpOydtOuLpOydtA!5e0!3m2!1sko!2skr!4v1796634884108!5m2!1sko!2skr',
   bouncee:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.565710876059!2d130.4131132!3d33.5906235!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x35419100512c1c23%3A0xdd2ec41304ad38be!2z67CU7Jq07IucIOuwlOydtCDrpqzqsIAg7ZuE7L-g7Jik7Lm0IO2VmOy5tO2DgA!5e0!3m2!1sko!2skr!4v1796362785297!5m2!1sko!2skr',
   castle:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.7729016200724!2d130.37870978885502!3d33.585245199999996!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x354193d32689fe43%3A0x5f7b1b1a747c028a!2z7ZuE7L-g7Jik7Lm0IOyEse2EsA!5e0!3m2!1sko!2skr!4v1796362883312!5m2!1sko!2skr',
@@ -499,14 +717,14 @@ const GOOGLE_EMBEDS = {
   peacepark:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3354.598111859017!2d129.8636495!3d32.7763968!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x356aacda6d1aa7e1%3A0xa49cbcaa4cb67b36!2z7Y-J7ZmU6rO17JuQ!5e0!3m2!1sko!2skr!4v1796363136285!5m2!1sko!2skr',
   garden:'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3323.8760950516007!2d130.3787844!3d33.582566199999995!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x354193cdc1700001%3A0x33237cb93e881f8f!2z7Jik7Zi466asIOqzteybkCDsnbzrs7gg7KCV7JuQ!5e0!3m2!1sko!2skr!4v1796363140364!5m2!1sko!2skr'
 };
-const OFFICIAL_PAGES={daidai:'https://www.tablecheck.com/ja/shops/daidai/reserve',bouncee:'https://www.rihga.com/bouncee-fukuoka-hakata/location/',castle:'https://yokanavi.com/spots/26898/',ohori:'https://www.ohorikouen.jp/',museum:'https://nabmuseum.jp/genbaku/',kai:'https://hoshinoresorts.com/ja/hotels/kaiunzen/',arita:'https://www.arita.gr.jp/',grand:'https://nnr-h.com/grandhotel/',tochoji:'https://yokanavi.com/spots/26928',kushida:'https://yokanavi.com/spots/26906/',sensho:'https://2955.jp/',inoya:'https://www.tablecheck.com/ko/inoya-yuzushou',pickup:'https://travel.rakuten.com/cars/default/ko-kr/shop/6371',dropoff:'https://travel.rakuten.com/cars/default/ko-kr/shop/15312',hypocenter:'https://www.at-nagasaki.jp/spot/124',memorial:'https://www.peace-nagasaki.go.jp/opening-status',garden:'https://ohoriteien.jp/'};
+const OFFICIAL_PAGES={shinchi:'https://www.repark.jp/parking_user/time/result/detail/?park=REP0027378',lunch:'https://www.nagasaki-chinatown.com/shop/595/',matsu:'https://www.city.nagasaki.lg.jp/page/4443.html',glover:'https://glover-garden.jp/guide/',daidai:'https://www.tablecheck.com/ja/shops/daidai/reserve',bouncee:'https://www.rihga.com/bouncee-fukuoka-hakata/location/',castle:'https://yokanavi.com/spots/26898/',ohori:'https://www.ohorikouen.jp/',museum:'https://nabmuseum.jp/genbaku/',kai:'https://hoshinoresorts.com/ja/hotels/kaiunzen/',arita:'https://www.arita.gr.jp/',grand:'https://nnr-h.com/grandhotel/',tochoji:'https://yokanavi.com/spots/26928',kushida:'https://yokanavi.com/spots/26906/',sensho:'https://2955.jp/',inoya:'https://www.tablecheck.com/ko/inoya-yuzushou',pickup:'https://travel.rakuten.com/cars/default/ko-kr/shop/6371',dropoff:'https://travel.rakuten.com/cars/default/ko-kr/shop/15312',hypocenter:'https://www.at-nagasaki.jp/spot/124',memorial:'https://www.peace-nagasaki.go.jp/opening-status',garden:'https://ohoriteien.jp/'};
 for(const [id,embed] of Object.entries(GOOGLE_EMBEDS)){
   const match=decodeURIComponent(embed).match(/!1s0x[0-9a-f]+:(0x[0-9a-f]+)/i);
   PLACES[id].embed=embed;
   PLACES[id].mapUrl='https://www.google.com/maps?cid='+BigInt(match[1]).toString();
   PLACES[id].official=OFFICIAL_PAGES[id]||'';
 }
-const DAY_PLACES={17:['airport','bouncee','daidai','castle','ohori','sensho'],18:['bouncee','pickup','museum','hypocenter','kai','jigoku'],19:['kai','jigoku','arita','grand','dropoff','inoya'],20:['grand','tochoji','kushida','tenjin','airport']};
+const DAY_PLACES={17:['airport','bouncee','daidai','castle','ohori','sensho'],18:['bouncee','pickup','shinchi','lunch','matsu','glover','museum','hypocenter','kai','jigoku'],19:['kai','jigoku','arita','grand','dropoff','inoya'],20:['grand','tochoji','kushida','tenjin','airport']};
 const OPTIONAL_PLACES=['garden','memorial','peacepark'];
 
 // Historical and cultural guides expanded from linked official sources on 2026-12-07.
@@ -917,6 +1135,31 @@ const LOCAL_GUIDES = {
     ],
     "label": "역사·문화 이야기 펼쳐보기"
   },
+"lunch": {
+    "title":"신치 차이나타운 · 짬뽕 한 그릇에 담긴 항구 이야기",
+    "label":"나가사키 짬뽕은 어떻게 생겼을까요?",
+    "lead":"지금은 짬뽕집이 늘어선 골목에 한때 중국 배가 실어 온 물건들이 쌓여 있었어요.",
+    "say":"여기 신치는 바다를 메워 만든 창고 터래. 중국에서 온 사람들이 이 근처에 살기 시작하면서 식당도 생겼대. 우리가 먹는 짬뽕에는 유학생들 배불리 먹이려고 만든 음식이라는 이야기가 있어.",
+    "sections":[
+      ["배에서 내린 짐은 어디로 갔을까요?","에도 시대에는 중국에서 들여온 물건을 보관하려고 바닷가를 메워 창고를 지었어요. ‘새 땅’이라는 뜻의 신치(新地)라는 지명에 그 역사가 남아 있어요. 개항 이후 중국인들이 이 일대에 자리를 잡으면서 상점과 음식점이 늘어났습니다."],
+      ["유학생에게 내준 따뜻한 한 그릇","19세기 말, 나가사키의 중국 음식점 시카이로 주인이 중국인 유학생들에게 값싸고 든든한 식사를 주려고 고기와 채소를 볶고 국물과 면을 넣어 끓였다는 이야기가 전해요. 시카이로는 짬뽕의 유래에 등장하는 식당이고, 오늘 들를 후보는 신치의 가이라쿠엔이에요."],
+      ["국물을 먼저 한 숟갈","고기와 해산물, 양배추의 맛이 국물과 면에 함께 배어요. 한입 먹고 나서 어떤 재료의 맛이 먼저 느껴지는지 이야기해 보세요. 메뉴판에서 ちゃんぽん을 찾으면 돼요."]
+    ],
+    "sources":[["나가사키시 · 신치 중화가","https://www.at-nagasaki.jp/spot/111"],["일본 농림수산성 · 짬뽕의 유래","https://www.maff.go.jp/j/keikaku/syokubunka/k_ryouri/search_menu/menu/46_8_nagasaki.html"],["중화가 · 가이라쿠엔 안내","https://www.nagasaki-chinatown.com/shop/595/"]]
+  },
+  "glover": {
+    "title":"글로버 가든 · 항구를 바라보는 상인의 집",
+    "label":"서양식 저택에서 일본 기와 찾아보기",
+    "lead":"바다가 보이는 언덕 위에서 서양식 베란다와 일본식 기와가 한 건물에 어우러진 모습을 찾아보세요.",
+    "say":"점심에는 중국에서 온 사람들의 음식을 먹었잖아. 이번에는 스코틀랜드에서 온 상인이 살던 집이야. 난간이랑 지붕을 번갈아 보면 멀리서 온 사람과 이곳 장인이 어떤 집을 지었는지 알 수 있대.",
+    "sections":[
+      ["1863년의 나가사키","일본이 여러 나라와 교역을 넓히던 시기에 스코틀랜드 출신의 무역상 토머스 글로버가 나가사키에 자리를 잡았어요. 1863년에 지은 그의 저택은 지금도 이 언덕에 남아 있어요. 항구 쪽을 보며 저 아래로 어떤 배들이 오갔을지 상상해 보세요."],
+      ["베란다에 서서 천장과 지붕 보기","집은 빛과 바람이 잘 들도록 반원에 가깝게 펼쳐져 있어요. 넓은 베란다에 둥근 나무 기둥과 아치가 이어지고, 위를 보면 마름모꼴 나무 격자가 보여요. 지붕과 벽에는 일본 기와와 회반죽 같은 현지의 재료와 기술이 쓰였습니다."],
+      ["세계유산에 상인의 집이 포함된 이유","글로버는 무역을 통해 일본의 산업이 근대화되는 데 기여했어요. 옛 글로버 저택은 제철·제강, 조선, 석탄 산업의 발전을 다룬 일본의 메이지 산업혁명 유산을 구성하는 장소 중 하나예요."],
+      ["35분만 둘러본다면","입구 안내도에서 옛 글로버 저택(旧グラバー住宅)과 항구 쪽 전망을 먼저 찾아보세요. 언덕길이라 사진을 한두 곳에서 천천히 찍고, 13시쯤 정원을 나와 주차장으로 돌아오면 좋아요."]
+    ],
+    "sources":[["글로버 가든 · 옛 글로버 저택","https://glover-garden.jp/about/glover-house/"],["관람 안내","https://glover-garden.jp/guide/"],["나가사키시 · 시영 주차장","https://www.city.nagasaki.lg.jp/page/4443.html"]]
+  },
   "museum": {
     "title": "원폭 자료관 · 물건을 통해 사람의 삶을 기억하기",
     "lead": "전시를 전부 외우기보다, 일상을 보여주는 물건 몇 가지를 천천히 보세요.",
@@ -940,7 +1183,7 @@ const LOCAL_GUIDES = {
       ],
       [
         "우리 가족의 관람 계획",
-        "기존 일정대로 약 1시간을 잡았습니다. 전쟁 전의 생활 10분, 피해 자료 30분, 증언과 감상 20분 정도로 나누어볼 수 있어요. 이는 가족 관람을 위한 제안입니다. 여행 기간 C구역 공사 안내가 있으므로 당일 개방된 구역을 기준으로 둘러봅니다."
+        "이번에는 약 1시간을 잡았어요. 전쟁 전의 생활 10분, 피해 자료 30분, 증언과 감상 20분 정도로 나누어볼 수 있어요. 이는 가족 관람을 위한 제안입니다. 여행 기간 C구역 공사 안내가 있으므로 당일 개방된 구역을 기준으로 둘러봅니다."
       ]
     ],
     "sources": [
@@ -1267,9 +1510,13 @@ const ROUTE_LEGS = {
  bounceeSensho:{from:'bouncee',to:'sensho',distance:'약 1.6 km',mode:'walking'},
  senshoBouncee:{from:'sensho',to:'bouncee',distance:'약 1.6 km',mode:'walking'},
  bounceePickup:{from:'bouncee',to:'pickup',distance:'약 500 m',mode:'walking'},
- pickupMuseum:{from:'pickup',to:'museum',distance:'약 153 km',mode:'driving',note:'자료관을 기준점으로 한 거리. 점심 식당이 정해지면 경유 거리가 달라져요.'},
- museumHypocenter:{from:'museum',to:'hypocenter',distance:'약 400 m',mode:'walking',note:'편도 기준. 자료관 복귀까지 왕복 약 800 m이며 관람 시간이 별도로 필요해요.'},
- museumKai:{from:'museum',to:'kai',distance:'약 55 km',mode:'driving',note:'자료관 출발 기준. 폭심지 방문 시 자료관으로 돌아오는 동선을 포함해요.'},
+ pickupShinchi:{from:'pickup',to:'shinchi',distance:'약 154 km',mode:'driving',note:'금요일 08:30 출발 기준 약 1시간 50분~2시간 40분. 휴게소에 들르면 그만큼 더 걸려요.'},
+ shinchiLunch:{from:'shinchi',to:'lunch',distance:'약 170 m',mode:'walking'},
+ lunchMatsu:{parts:[['lunch','shinchi','약 170 m','walking'],['shinchi','matsu','약 900 m','driving']]},
+ matsuGlover:{from:'matsu',to:'glover',distance:'약 400 m',mode:'walking',note:'지도로는 약 8분이에요. 오르막과 입장 대기에 따라 달라져요.'},
+ gloverMuseum:{parts:[['glover','matsu','약 400 m','walking'],['matsu','museum','약 4.4 km','driving']]},
+ museumHypocenter:{parts:[['museum','hypocenter','약 270 m','walking'],['hypocenter','museum','약 270 m','walking']],note:'가는 길 약 4분, 돌아오는 길 약 5분이에요. 관람까지 25분 정도 잡아요.'},
+ museumKai:{from:'museum',to:'kai',distance:'약 55.3 km',mode:'driving',note:'국도 251호 방면 기준 약 1시간 5분~1시간 25분. 교통과 날씨에 따라 달라져요.'},
  kaiJigoku:{from:'kai',to:'jigoku',distance:'약 120 m',mode:'walking',note:'편도 진입 구간 기준. 지옥 안쪽 산책 거리는 별도예요.'},
  jigokuKai:{from:'jigoku',to:'kai',distance:'약 120 m',mode:'walking'},
  kaiArita:{from:'kai',to:'arita',distance:'약 92.4 km',mode:'driving'},
@@ -1290,7 +1537,7 @@ const ROUTE_LEGS = {
 };
 const EVENT_LEGS = {
  '17':{'호텔에 짐 보관':'airportBouncee','미즈타키 다이다이 오호리 파크':'bounceeDaidai','후쿠오카 성터':'daidaiCastle','오호리 공원':'castleOhori','호텔 체크인 · 휴식':'ohoriBouncee','야키니쿠 센쇼':'bounceeSensho','호텔 복귀':'senshoBouncee'},
- '18':{'렌터카 인수':'bounceePickup','나가사키로 출발':'pickupMuseum','폭심지 공원':'museumHypocenter','운젠으로 출발':'museumKai','운젠 주변 산책':'kaiJigoku','숙소에서 석식':'jigokuKai'},
+ '18':{'렌터카 인수':'bounceePickup','나가사키로 출발':'pickupShinchi','나가사키 짬뽕 · 가이라쿠엔':'shinchiLunch','글로버 가든으로 출발':'lunchMatsu','글로버 가든':'matsuGlover','원폭 자료관으로 출발':'gloverMuseum','폭심지 공원':'museumHypocenter','운젠으로 출발':'museumKai','운젠 주변 산책':'kaiJigoku','숙소에서 석식':'jigokuKai'},
  '19':{'운젠 짧은 산책':'kaiJigoku','운젠 출발':'kaiArita','후쿠오카로 출발':'aritaGrand','렌터카 조기 반납':'grandDropoff','호텔 휴식 · 텐진 산책':'dropoffGrand','이노야 시로가네':'grandInoya','호텔 복귀':'inoyaGrand'},
  '20':{'도초지':'grandTochoji','구시다 신사':'tochojiKushida','텐진 점심 · 시내 쇼핑':'kushidaTenjin','호텔에서 짐 찾기':'tenjinGrand','텐진역 · 지하철 공항선':'airportRail','국제선 무료 셔틀로 환승':'airportShuttle'}
 };
@@ -1299,32 +1546,40 @@ const EVENT_LEGS = {
 const $=s=>document.querySelector(s);
 const $$=s=>[...document.querySelectorAll(s)];
 const escapeHtml=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const state={day:'17',selected:'castle'};
+const state={day:'17',selected:'castle',park:false,brief:false,screen:'home',story:0,booking:'entry'};
 const mapLink=p=>p.mapUrl;
 function renderGuide(id,region=false){
  const guide=LOCAL_GUIDES[GUIDE_ALIASES[id]||id];if(!guide)return '';
  return `<details class="history-toggle ${region?'region-guide':''}"><summary><span>${region?escapeHtml(guide.title):escapeHtml(guide.label||'역사·문화 이야기 펼쳐보기')}${region?`<small>${escapeHtml(guide.lead)}</small>`:''}</span></summary><div class="history-content">${region?'':`<p class="guide-lead">${escapeHtml(guide.lead)}</p>`}${guide.say?`<div class="guide-say"><span>가족에게 이렇게 설명해요</span><p>${escapeHtml(guide.say)}</p></div>`:''}${guide.sections.map(([title,body])=>`<section><h5>${escapeHtml(title)}</h5><p>${escapeHtml(body)}</p></section>`).join('')}<div class="guide-sources"><span>더 알아보기 · 공식 안내</span>${guide.sources.map(([title,url])=>`<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(title)}</a>`).join('')}</div></div></details>`;
 }
-const ROUTE_NAMES={airport:'공항 국제선',bouncee:'바운시 호텔',daidai:'다이다이',castle:'후쿠오카 성터',ohori:'오호리 공원',inoya:'이노야 시로가네',pickup:'렌터카 인수점',museum:'원폭 자료관',hypocenter:'폭심지 공원',kai:'카이 운젠',jigoku:'운젠 지옥',arita:'아리타세라',grand:'그랜드 호텔',dropoff:'렌터카 반납점',sensho:'야키니쿠 센쇼',tochoji:'도초지',kushida:'구시다 신사',tenjin:'텐진 지하상가'};
+const ROUTE_NAMES={airport:'공항 국제선',bouncee:'바운시 호텔',daidai:'다이다이',castle:'후쿠오카 성터',ohori:'오호리 공원',inoya:'이노야 시로가네',pickup:'렌터카 인수점',shinchi:'신치 주차장',matsu:'마쓰가에마치 주차장',lunch:'가이라쿠엔',glover:'글로버 가든',museum:'원폭 자료관',hypocenter:'폭심지 공원',kai:'카이 운젠',jigoku:'운젠 지옥',arita:'아리타세라',grand:'그랜드 호텔',dropoff:'렌터카 반납점',sensho:'야키니쿠 센쇼',tochoji:'도초지',kushida:'구시다 신사',tenjin:'텐진 지하상가'};
 function renderDistance(key){
  const leg=ROUTE_LEGS[key];if(!leg)return '';
- const segments=leg.segments||[{label:`${ROUTE_NAMES[leg.from]} → ${ROUTE_NAMES[leg.to]}`,distance:leg.distance,url:'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(PLACES[leg.from].query)+'&destination='+encodeURIComponent(PLACES[leg.to].query)+'&travelmode='+leg.mode}];
+ const parts=leg.parts||[[leg.from,leg.to,leg.distance,leg.mode]];
+ const segments=leg.segments||parts.map(([a,b,distance,mode])=>({
+  label:ROUTE_NAMES[a]+' → '+ROUTE_NAMES[b],distance,
+  url:'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(PLACES[a].query)+'&destination='+encodeURIComponent(PLACES[b].query)+'&travelmode='+mode
+ }));
  return `<div class="travel-distance">${segments.map(segment=>`<div class="distance-row"><span>${escapeHtml(segment.label)}</span><strong>${escapeHtml(segment.distance)}</strong><a href="${escapeHtml(segment.url)}" target="_blank" rel="noopener" aria-label="${escapeHtml(segment.label)} 경로 확인">경로</a></div>`).join('')}${leg.note?`<small>${escapeHtml(leg.note)}</small>`:''}</div>`;
 }
 function renderEvent(ev,showGuide=true){
  return `<div class="event"><span class="time">${escapeHtml(ev.time).replace(/–/g,'–<wbr>').replace(/\n/g,'<br>')}</span><div class="event-content"><h4>${ev.place?`<a class="place-page" href="${escapeHtml(mapLink(PLACES[ev.place]))}" target="_blank" rel="noopener" aria-label="${escapeHtml(ev.title)} Google 장소 페이지 새 창">${escapeHtml(ev.title)}</a>`:escapeHtml(ev.title)}${ev.status?`<span class="status ${ev.status.includes('확정')?'confirmed':'proposed'}">${escapeHtml(ev.status)}</span>`:''}</h4><p>${escapeHtml(ev.note)}</p>${renderDistance(ev.leg)}${ev.place?`<button class="inline-map" data-place="${ev.place}" aria-label="${escapeHtml(PLACES[ev.place].name)} 지도 보기">지도 보기</button>`:''}${showGuide?renderGuide(ev.place):''}</div></div>`;
 }
 function renderSchedule(){
- const days=tripDays(),week={17:'목요일',18:'금요일',19:'토요일',20:'일요일'};
+ const days=tripDays(state.park),week={17:'목요일',18:'금요일',19:'토요일',20:'일요일'};
  $('#schedule').innerHTML=Object.keys(days).filter(day=>state.day===day).map(day=>{
   const d=days[day],seenGuides=new Set();
-  const events=d.events.map(ev=>{const key=GUIDE_ALIASES[ev.place]||ev.place;const showGuide=!seenGuides.has(key);seenGuides.add(key);return renderEvent(ev,showGuide);}).join('');
-  return `<article class="day-block" id="day-${day}"><header class="day-heading"><span class="day-no">DAY ${Number(day)-16} · 12월 ${day}일 ${week[day]}</span><h3>${escapeHtml(d.title)}</h3><p>${escapeHtml(d.sub)}</p></header><div class="timeline">${events}</div><p class="day-foot">${escapeHtml(d.foot)}</p></article>`;
+  const events=d.events.map(ev=>{const key=GUIDE_ALIASES[ev.place]||ev.place;const showGuide=!seenGuides.has(key)&&!(day==='18'&&ev.title.endsWith('출발'));if(showGuide)seenGuides.add(key);return renderEvent(ev,showGuide)+(ev.title==='나가사키 원폭 자료관'?parkChoice():'');}).join('');
+  return `<article class="day-block" id="day-${day}"><header class="day-heading"><div class="day-tools"><span class="day-no">DAY ${Number(day)-16} · 12월 ${day}일 ${week[day]}</span><button id="condense" type="button" aria-pressed="${state.brief}">${state.brief?"자세히 보기":"간단히 보기"}</button></div><h3>${escapeHtml(d.title)}</h3><p>${escapeHtml(d.sub)}</p></header><div class="timeline">${events}</div><p class="day-foot">${escapeHtml(d.foot)}</p></article>`;
  }).join('');
  $$('.days button').forEach(b=>{const active=b.dataset.day===state.day;b.classList.toggle('active',active);b.setAttribute('aria-selected',String(active));b.tabIndex=active?0:-1;});
  $('#schedule').setAttribute('aria-labelledby','day-tab-'+state.day);
+ $('#schedule').classList.toggle('brief',state.brief);
+ $('#condense').onclick=()=>{ state.brief=!state.brief;$('#schedule').classList.toggle('brief',state.brief);$('#condense').textContent=state.brief?'자세히 보기':'간단히 보기';$('#condense').setAttribute('aria-pressed',String(state.brief)); };
+ $$('#schedule [data-park]').forEach(button=>button.onclick=()=>togglePark(button));
+
  $$('[data-jump-day]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.jumpDay===state.day)));
- $$('#schedule [data-place]').forEach(b=>b.addEventListener('click',()=>selectPlace(b.dataset.place,true)));
+ $$('#schedule [data-place]').forEach(b=>b.addEventListener('click',()=>selectPlace(b.dataset.place,true,b)));
 }
 function visiblePlaces(){return [...DAY_PLACES[state.day],...({'17':['garden'],'18':['memorial','peacepark']}[state.day]||[])];}
 function renderPicker(){
@@ -1332,22 +1587,26 @@ function renderPicker(){
  $('#place-picker').innerHTML=visiblePlaces().map(id=>`<button class="place-chip ${id===state.selected?'active':''}" data-map-place="${id}" aria-pressed="${id===state.selected}">${escapeHtml(PLACES[id].short)}</button>`).join('');
  $$('#place-picker button').forEach(b=>b.addEventListener('click',()=>selectPlace(b.dataset.mapPlace)));
 }
-function selectPlace(id,focus=false){
+function selectPlace(id,focus=false,trigger=null){
  const p=PLACES[id];if(!p?.embed)return;
  state.selected=id;renderPicker();
  const frame=$('#google-map');
  frame.title=p.name+' Google 지도';
  if(frame.getAttribute('src')!==p.embed)frame.setAttribute('src',p.embed);
  $('#map-title').textContent=p.name;
- const label={hotel:'숙소',dining:'식당',rental:'렌터카',airport:'공항',park:'관광지',option:'방문 장소'}[p.type]||'방문 장소';
+ const label={hotel:'숙소',dining:'식당',rental:'렌터카',parking:'주차장',airport:'공항',park:'관광지',option:'방문 장소'}[p.type]||'방문 장소';
  $('#place-detail').innerHTML=`<span class="detail-label">${label}</span><h3><a href="${escapeHtml(mapLink(p))}" target="_blank" rel="noopener">${escapeHtml(p.name)}</a></h3><p>${escapeHtml(p.note)}</p>${p.address?`<p class="place-address">${escapeHtml(p.address)}</p>`:''}${renderGuide(id)}<div class="place-actions"><a href="${escapeHtml(mapLink(p))}" target="_blank" rel="noopener">Google 장소 페이지</a>${p.official?`<a href="${escapeHtml(p.official)}" target="_blank" rel="noopener">${['inoya','daidai'].includes(id)?'예약 안내':'공식 안내'}</a>`:''}</div>`;
  $('#map-open').href=mapLink(p);
- if(focus){if(window.matchMedia('(max-width: 850px)').matches)$('#map-shell').scrollIntoView({behavior:'smooth',block:'start'});$('#map-title').focus({preventScroll:true});}
+ if(focus&&mobile.matches) openMap(trigger);
+ if(!mobile.matches) $('.map-column').scrollTop=0;
+ if(focus&&!mobile.matches){$('#map-title').focus({preventScroll:true});if($('#map-title').getBoundingClientRect().top<70||$('#map-title').getBoundingClientRect().top>innerHeight-120) jump($('#map-shell'));}
+ const active=$('#place-picker .active'),box=$('#place-picker');
+ if(active && box.clientHeight){const y=active.getBoundingClientRect().top-box.getBoundingClientRect().top; if(y<0||y+active.offsetHeight>box.clientHeight)box.scrollTop+=y-6;}
 }
 function chooseDay(day){
  if(!DAY_PLACES[day])return;
  state.day=day;renderSchedule();
- selectPlace({'17':'castle','18':'museum','19':'arita','20':'tochoji'}[day]);
+ selectPlace({'17':'castle','18':'lunch','19':'arita','20':'tochoji'}[day]);
 }
 async function copyField(button){
  const field=document.getElementById(button.dataset.copyTarget);if(!field)return;
@@ -1360,7 +1619,7 @@ async function copyField(button){
  $('#copy-status').textContent=copied?'복사했어요. 입력할 곳에 붙여 넣으세요.':'내용을 선택했어요. 복사 메뉴 또는 Ctrl/Cmd+C를 이용하세요.';
  if(copied){const label=button.textContent;button.textContent='복사 완료';setTimeout(()=>{button.textContent=label;},1800);}
 }
-$$('.days button').forEach(b=>b.addEventListener('click',()=>chooseDay(b.dataset.day)));
+$$('.days button').forEach(b=>b.addEventListener('click',()=>changeDate(b.dataset.day)));
 $('.days').addEventListener('keydown',event=>{
  const days=Object.keys(DAY_PLACES),index=days.indexOf(state.day);
  let next;
@@ -1369,17 +1628,137 @@ $('.days').addEventListener('keydown',event=>{
  else if(event.key==='Home')next=0;
  else if(event.key==='End')next=days.length-1;
  else return;
- event.preventDefault();chooseDay(days[next]);$('#day-tab-'+days[next]).focus();
+ event.preventDefault();changeDate(days[next]);$('#day-tab-'+days[next]).focus({preventScroll:true});
 });
-$$('[data-jump-day]').forEach(b=>b.addEventListener('click',()=>{chooseDay(b.dataset.jumpDay);$('#explore').scrollIntoView({behavior:'smooth',block:'start'});}));
-$$('[data-copy-target]').forEach(b=>b.addEventListener('click',()=>copyField(b)));
-$$('[data-stay-map]').forEach(b=>b.addEventListener('click',()=>{chooseDay('17');selectPlace(b.dataset.stayMap,true);}));
-$('#print').addEventListener('click',()=>window.print());
-$('#region-guides').innerHTML=['kyushu','fukuoka','nagasaki','unzen','saga'].map(id=>renderGuide(id,true)).join('');
-$('#stay-guides').innerHTML=['hoshino','kai','ryokan','onsen','sauna'].map(id=>renderGuide(id,true)).join('');
-$('#arita-guide').innerHTML=renderGuide('arita');
-$('#museum-guide').innerHTML=renderGuide('museum');
-renderSchedule();selectPlace('castle');
+const mobile=matchMedia('(max-width:850px)');
+function jump(el){el.scrollIntoView({block:'start',behavior:'instant'});}
+function parkChoice(){
+ return '<div class="park-choice"><strong>자료관을 보고 나서</strong><p>폭심지 공원은 자료관에서 약 270m예요. 길이 막히면 운젠으로 바로 가요.</p><div role="group" aria-label="자료관 관람 후 동선">'+
+  [['direct','운젠으로 바로','15:45 도착 예상'],['park','폭심지 들르기','16:10 도착 예상']].map(([val,text,eta])=>'<button type="button" data-park="'+val+'" aria-pressed="'+(state.park===(val==='park'))+'">'+text+'<small>'+eta+'</small></button>').join('')+'</div></div>';
+}
+function togglePark(button){
+ const on=button.dataset.park==='park';if(state.park===on)return;
+ const y=button.getBoundingClientRect().top;
+ const open=$$('#schedule details[open]').map(node=>node.querySelector('summary').textContent);
+ state.park=on;renderSchedule();
+ $$('#schedule details').forEach(node=>{if(open.includes(node.querySelector('summary').textContent))node.open=true;});
+ const next=$('#schedule [aria-pressed=true][data-park]');
+ next.focus({preventScroll:true});window.scrollBy({top:next.getBoundingClientRect().top-y,behavior:'instant'});
+ if(!mobile.matches) selectPlace(on?'hypocenter':'kai');
+}
+let lastMap=null;
+function showDayTop(){
+ const target=$('.schedule-heading').getBoundingClientRect().bottom+scrollY;
+ window.scrollTo({top:target-$('.site-header').offsetHeight+10,behavior:'instant'});
+}
+function openMap(trigger){
+ lastMap={trigger,y:scrollY};
+ $('#explore').classList.add('show-map');
+ $('#mobile-map').textContent='일정';$('#mobile-map').setAttribute('aria-pressed','true');
+ showDayTop();$('#map-title').focus({preventScroll:true});
+}
+function closeMap(restore=true){
+ $('#explore').classList.remove('show-map');
+ $('#mobile-map').textContent='지도';$('#mobile-map').setAttribute('aria-pressed','false');
+ if(restore&&lastMap?.trigger?.isConnected){
+  window.scrollTo({top:lastMap.y,behavior:'instant'});lastMap.trigger.focus({preventScroll:true});
+ }else if(restore)jump($('#explore'));
+ lastMap=null;
+}
+function changeDate(day){
+ const pin=$('.day-controls').getBoundingClientRect().top < $('.site-header').offsetHeight+4;
+ const viewing=$('#explore').classList.contains('show-map');
+ lastMap=null;chooseDay(day);
+ if(viewing||pin)showDayTop();
+}
+$('#mobile-map').onclick=()=>$('#explore').classList.contains('show-map')?closeMap():openMap($('#mobile-map'));
+$('#return-event').onclick=()=>closeMap();
+mobile.addEventListener('change',()=>closeMap(false));
+$$('[data-jump-day]').forEach(b=>b.onclick=()=>{closeMap(false);chooseDay(b.dataset.jumpDay);jump($('#explore'));});
+$$('[data-copy-target]').forEach(b=>b.onclick=()=>copyField(b));
+$('#print').onclick=()=>window.print();
+
+const groups=[
+ ['출발 전','규슈 한눈에 보기',['kyushu']],
+ ['12.17','후쿠오카 산책',['fukuoka','castle','ohori']],
+ ['12.18','나가사키의 맛과 역사',['nagasaki','lunch','glover','museum']],
+ ['12.18','료칸에서 더 편하게 쉬기',['unzen','hoshino','kai','ryokan','onsen','sauna']],
+ ['12.19','사가와 아리타 도자기',['saga','arita']],
+ ['12.20','하카타의 절과 신사',['tochoji','kushida']]
+];
+const stories=groups.flatMap(([date,section,ids])=>ids.map(id=>({id,date,section,guide:LOCAL_GUIDES[id]})));
+const number=n=>String(n).padStart(2,'0');
+const shortTitle=i=>stories[i].guide.title.split(' · ')[0];
+const storyHeading=i=>number(i+1)+'  '+shortTitle(i);
+const pagerBtn=(i,dir)=>i<0||i>=stories.length?'':'<button type="button" data-story="'+i+'"><strong>'+(dir<0?'← 이전 이야기':'다음 이야기 →')+'</strong><span>'+escapeHtml(shortTitle(i))+'</span></button>';
+function renderStory(){
+ const i=state.story,{id,date,section,guide}=stories[i];
+ const index=$('#book-index');
+ index.innerHTML=groups.map(([day,title,keys])=>`<details ${keys.includes(id)?'open':''}><summary><span>${day}</span>${title}</summary>${keys.map(k=>{const j=stories.findIndex(item=>item.id===k);return `<button type="button" data-story="${j}" ${j===i?'aria-current="true"':''}><small>${number(j+1)}</small>${escapeHtml(shortTitle(j))}</button>`}).join('')}</details>`).join('');
+ $$('#book-index details').forEach(node=>node.addEventListener('toggle',()=>{if(node.open)$$('#book-index details').forEach(other=>{if(other!==node)other.open=false})}));
+ const sel=$('#story-select');
+ if(!sel.options.length)sel.innerHTML=groups.map(([day,title,keys])=>`<optgroup label="${day} · ${title}">${keys.map(k=>{const j=stories.findIndex(item=>item.id===k);return `<option value="${j}">${escapeHtml(storyHeading(j))}</option>`}).join('')}</optgroup>`).join('');
+ sel.value=String(i);
+ const [topic,...rest]=guide.title.split(' · ');
+ $('#reader').innerHTML=`<div class="reader-meta"><span>${date} · ${section}</span><b>${number(i+1)} / ${stories.length}</b></div>
+ <h3>${escapeHtml(topic)}<span>${escapeHtml(rest.join(' · '))}</span></h3>
+ <div class="history-content"><p class="guide-lead">${escapeHtml(guide.lead)}</p>
+ ${guide.say?`<div class="guide-say"><span>가족에게 이렇게 설명해요</span><p>${escapeHtml(guide.say)}</p></div>`:''}
+ ${guide.sections.map(([title,text])=>`<section><h4>${escapeHtml(title)}</h4><p>${escapeHtml(text)}</p></section>`).join('')}
+ <div class="guide-sources"><span>더 알아보기 · 공식 안내</span>${guide.sources.map(([title,url])=>`<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(title)}</a>`).join('')}</div></div>`;
+ $$('[data-note]').forEach(el=>el.hidden=el.dataset.note!==id);
+ $('#story-notes').hidden=!$('[data-note]:not([hidden])');
+ $('.reader-pager').innerHTML=pagerBtn(i-1,-1)+(i+1===stories.length?'<a href="#home">일정으로 돌아가기 →</a>':pagerBtn(i+1,1));
+}
+function readStory(n){
+ if(!stories[n])return;
+ state.story=n;renderStory();jump($('#reader'));
+ $('#reader').focus({preventScroll:true});
+}
+$('#story-select').onchange=event=>readStory(Number(event.target.value));
+$('.reading-layout').onclick=event=>{
+ const choice=event.target.closest('[data-story]');if(choice)readStory(Number(choice.dataset.story));
+};
+function setBooking(cat){
+ state.booking=cat;
+ $$('[data-booking]').forEach(b=>b.hidden=b.dataset.booking!==cat);
+ $$('[data-cat]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cat===cat)));
+}
+$$('[data-cat]').forEach(b=>b.onclick=()=>{setBooking(b.dataset.cat); window.scrollTo({top:0,behavior:'instant'});});
+
+const screenScroll={home:0,stories:0,bookings:0};
+function navigate(hash,restore=true){
+ const key=hash.replace(/^#/,'');
+ const page=['stories','stay-culture','region-title'].includes(key)?'stories':key==='bookings'?'bookings':'home';
+ if(restore)screenScroll[state.screen]=scrollY;
+ const changed=state.screen!==page;
+ state.screen=page;
+ $$('[data-screen]').forEach(el=>el.hidden=el.dataset.screen!==page);
+ $$('.primary a').forEach(el=>{if(el.hash==='#'+page)el.setAttribute('aria-current','page');else el.removeAttribute('aria-current')});
+ if(key==='stay-culture'){readStory(stories.findIndex(v=>v.id==='ryokan'));return;}
+ if(key==='checklist'||key==='explore'){if(key==='explore')closeMap(false);jump($('#'+key));return;}
+ if(!changed&&restore&&page==='home')closeMap(false);
+ const pos=changed&&restore?screenScroll[page]:0;
+ window.scrollTo({top:pos,behavior:'instant'});
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual';
+function go(hash){
+ if(location.hash!==hash)history.pushState(null,'',hash);
+ navigate(hash);
+}
+document.addEventListener('click',event=>{
+ const a=event.target.closest('a[href^="#"]');
+ if(!a||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+ event.preventDefault();
+ if(a.closest('.primary')&&a.hash==='#home'&&state.screen==='home'&&$('#explore').classList.contains('show-map')){closeMap();return;}
+ go(a.hash||'#home');
+});
+window.addEventListener('popstate',()=>navigate(location.hash));
+$$('[data-stay-map]').forEach(b=>b.onclick=()=>{
+ const id=b.dataset.stayMap;
+ go('#home');closeMap(false);chooseDay({bouncee:'17',kai:'18',grand:'19'}[id]);jump($('#explore'));selectPlace(id,true);
+});
+renderSchedule();renderStory();setBooking('entry');navigate(location.hash,false);selectPlace('castle');
 
 </script>
 <!-- FONT LICENSES
